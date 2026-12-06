@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MBTI 灵魂说明书 · 2026 典藏版人格解码</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #6B6560;
+      --line: #E7E2DA;
+      --hard-shadow: 4px 4px 0px #1C1917;
+
+      --nt: #7C3AED;
+      --nt-soft: #F3EEFF;
+      --nf: #059669;
+      --nf-soft: #ECFDF5;
+      --sj: #2563EB;
+      --sj-soft: #EFF6FF;
+      --sp: #D97706;
+      --sp-soft: #FFFBEB;
+
+      --gold: #FACC15;
+      --vip-bg: #18181B;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(124, 58, 237, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.09) 0%, transparent 35%),
+        radial-gradient(circle at 18% 82%, rgba(37, 99, 235, 0.08) 0%, transparent 35%),
+        radial-gradient(#D8D1C7 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px 15px 68px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 14.5px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: conic-gradient(var(--nt) 0 90deg, var(--nf) 90deg 180deg, var(--sj) 180deg 270deg, var(--sp) 270deg 360deg);
+      border: 1.5px solid var(--ink);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .icon-btn {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .icon-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .icon-btn.vip-btn { background: var(--vip-bg); color: var(--gold); }
+    .icon-btn.vip-btn.unlocked { background: #ECFDF5; color: #065F46; }
+    .icon-btn.accent-pill { background: #FCE7F3; }
+
+    /* Screens */
+    .screen { display: none; animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .screen.active { display: block; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--hard-shadow);
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* VIP Status Banner on Home */
+    .vip-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--vip-bg);
+      color: #FAFAFA;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .vip-strip:hover { transform: translateY(-1px); }
+    .vip-strip.unlocked { background: linear-gradient(90deg, #064E3B 0%, #065F46 100%); }
+    .vip-strip-left { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .vip-strip-cta {
+      background: var(--gold);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .vip-strip.unlocked .vip-strip-cta { background: #A7F3D0; color: #064E3B; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF3C7;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(25px, 5.8vw, 36px);
+      font-weight: 900;
+      line-height: 1.22;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title .highlight {
+      display: inline-block;
+      background: linear-gradient(180deg, transparent 58%, #FDE047 58%);
+      padding: 0 4px;
+    }
+    .hero-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+    /* Mode Grid */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .mode-card {
+      background: #FAF8F5; border: 2px solid var(--ink); border-radius: 16px;
+      padding: 12px 13px; cursor: pointer; display: flex; align-items: center;
+      gap: 11px; transition: all 0.16s ease; position: relative;
+    }
+    .mode-card:hover { transform: translateY(-2px); background: #FFFFFF; }
+    .mode-card.active { background: #FEF9C3; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+    .mode-card .mode-emoji { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .mode-card .mode-name { font-size: 14px; font-weight: 900; display: block; }
+    .mode-card .mode-desc { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; margin-top: 1px; }
+    .mode-hot {
+      position: absolute; top: -8px; right: 10px; background: #EF4444; color: #FFFFFF;
+      border: 1.8px solid var(--ink); border-radius: 999px; font-size: 10px; font-weight: 900; padding: 1px 7px;
+    }
+    .mode-hot.pink { background: #EC4899; }
+
+    .quick-strips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .mini-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 2px solid var(--ink); border-radius: 14px; padding: 10px 12px;
+      cursor: pointer; font-size: 12.5px; font-weight: 800; transition: all 0.15s ease;
+    }
+    .mini-strip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .mini-strip.cp-bg { background: linear-gradient(90deg, #FDF2F8 0%, #FFF5F5 100%); }
+    .mini-strip.energy-bg { background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%); }
+
+    /* Value Checklist */
+    .perks-box {
+      background: #FAF8F5;
+      border: 2px dashed #C7BFB4;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+    .perks-title { font-weight: 900; margin-bottom: 6px; font-size: 13px; }
+    .perks-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 10px; color: #44403C; font-weight: 600; }
+
+    .nickname-box { margin-bottom: 15px; }
+    .nickname-label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+    .nickname-input, .select-input {
+      width: 100%; padding: 12px 14px; font-size: 14.5px; font-weight: 700;
+      border: 2px solid var(--ink); border-radius: 14px; background: #FAF8F5;
+      color: var(--ink); outline: none; transition: all 0.15s ease; font-family: inherit;
+    }
+    .nickname-input:focus, .select-input:focus { background: #FFFFFF; box-shadow: 3px 3px 0 var(--ink); transform: translate(-1px, -1px); }
+
+    .btn-primary {
+      width: 100%; background: var(--ink); color: #FFFFFF; border: 2.5px solid var(--ink);
+      border-radius: 16px; padding: 14px 20px; font-size: 15.5px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; box-shadow: 4px 4px 0 var(--gold); transition: all 0.15s ease;
+    }
+    .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--gold); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--gold); }
+
+    .btn-gold {
+      width: 100%; background: linear-gradient(90deg, #FACC15 0%, #FDE047 100%); color: var(--ink);
+      border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px 20px; font-size: 15.5px;
+      font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; box-shadow: 4px 4px 0 var(--ink); transition: all 0.15s ease;
+    }
+    .btn-gold:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    .btn-secondary {
+      background: var(--card); color: var(--ink); border: 2px solid var(--ink);
+      border-radius: 14px; padding: 11px 14px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; box-shadow: 3px 3px 0 var(--ink); transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+
+    .history-bar { margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--line); display: none; }
+    .history-bar.visible { display: block; }
+    .history-title { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+    .history-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .history-chip {
+      background: #FAF8F5; border: 1.8px solid var(--ink); border-radius: 999px;
+      padding: 4px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Quiz */
+    .progress-wrap { margin-bottom: 16px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
+    .axis-chip { padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: 12px; font-weight: 800; background: #FEF3C7; }
+    .progress-track { height: 12px; background: #EFEAE2; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7C3AED, #EC4899, #F59E0B); border-right: 2px solid var(--ink); transition: width 0.35s ease; }
+
+    .scene-tag { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 6px; }
+    .question-text { font-size: clamp(18px, 4.4vw, 22px); font-weight: 900; line-height: 1.4; margin: 0 0 18px; }
+    .question-emoji { font-size: 36px; line-height: 1; margin-bottom: 8px; display: inline-block; }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.7) rotate(-8deg); opacity: 0; }
+      60% { transform: scale(1.1) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      width: 100%; text-align: left; background: #FAF8F5; border: 2px solid var(--ink);
+      border-radius: 16px; padding: 13px 15px; cursor: pointer; display: flex;
+      align-items: flex-start; gap: 12px; transition: all 0.16s ease;
+    }
+    .option-btn:hover { background: #FFFFFF; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+    .option-btn.selected { background: #FEF9C3; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+    .option-key {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--ink);
+      background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; margin-top: 1px;
+    }
+    .option-btn.selected .option-key { background: var(--ink); color: #FFFFFF; }
+    .option-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+    .option-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+    .quiz-hint { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Analyzing */
+    .analyzing-card { text-align: center; padding: 48px 24px; }
+    .spinner-orbit {
+      width: 86px; height: 86px; margin: 0 auto 20px; position: relative;
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+    }
+    .spinner-orbit::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px dashed var(--ink); animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .analyzing-log { font-size: 14px; color: var(--muted); min-height: 24px; font-weight: 700; }
+
+    /* Result & Paywall Blur Lock */
+    .result-hero {
+      border-radius: var(--radius); border: 2.5px solid var(--ink);
+      box-shadow: var(--hard-shadow); overflow: hidden; background: var(--card); margin-bottom: 18px;
+    }
+    .result-banner { padding: 24px 22px 20px; border-bottom: 2.5px solid var(--ink); }
+    .result-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .result-owner { font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,0.92); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+    .result-group-badge { font-size: 12px; font-weight: 900; background: var(--ink); color: #FFFFFF; border-radius: 999px; padding: 4px 12px; }
+    .result-identity { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .result-code { font-size: clamp(42px, 11vw, 60px); font-weight: 900; letter-spacing: 2px; line-height: 1; margin: 0 0 6px; }
+    .result-archetype { font-size: 19px; font-weight: 900; margin: 0 0 4px; }
+    .result-nickname { font-size: 13.5px; font-weight: 700; opacity: 0.84; }
+
+    .mascot-box {
+      width: 102px; height: 102px; flex-shrink: 0; background: #FFFFFF;
+      border: 2.5px solid var(--ink); border-radius: 24px; box-shadow: 3px 3px 0 var(--ink);
+      display: flex; align-items: center; justify-content: center; padding: 6px;
+    }
+    .result-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tag-pill { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 800; }
+    .result-body { padding: 20px 22px 24px; }
+    .quote-box { background: #FAF8F5; border: 2px dashed var(--ink); border-radius: 16px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; margin-bottom: 18px; }
+
+    /* Locked Teaser Overlay */
+    .vip-gated-wrap { position: relative; }
+    .vip-gated-wrap.locked .vip-gated-content {
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+      max-height: 460px;
+      overflow: hidden;
+    }
+    .vip-lock-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250,247,242,0.18) 0%, rgba(250,247,242,0.92) 40%, rgba(255,255,255,0.98) 100%);
+      z-index: 10;
+      padding: 24px 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 18px;
+    }
+    .vip-gated-wrap.locked .vip-lock-overlay { display: flex; }
+
+    .lock-card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 22px 20px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .lock-price-tag {
+      display: inline-block;
+      background: var(--vip-bg);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .lock-checklist {
+      text-align: left;
+      background: #FAF8F5;
+      border: 1.8px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin: 12px 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Dual State & Special Card */
+    .mode-switch-box { border: 2.5px solid var(--ink); border-radius: 18px; padding: 16px; margin-bottom: 18px; transition: all 0.3s ease; background: #FFFDF7; }
+    .mode-switch-box.dark-state { background: #1C1917; color: #F5F5F4; box-shadow: 4px 4px 0 #EF4444; }
+    .mode-switch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .mode-switch-title { font-size: 14px; font-weight: 900; }
+    .toggle-pill { border: 2px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .mode-switch-text { margin: 0; font-size: 13.5px; line-height: 1.6; opacity: 0.92; }
+
+    .special-card {
+      border: 2.5px solid var(--ink); border-radius: 18px; padding: 15px; margin-bottom: 20px;
+      box-shadow: 3px 3px 0 var(--ink); background: linear-gradient(135deg, #EFF6FF 0%, #FEFCE8 100%);
+    }
+    .special-card.love-theme { background: linear-gradient(135deg, #FDF2F8 0%, #FFF1F2 100%); }
+    .special-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .special-tab { border: 2px solid var(--ink); background: rgba(255,255,255,0.85); border-radius: 999px; padding: 5px 13px; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+    .special-tab.active { background: var(--ink); color: var(--gold); }
+    .special-headline { font-size: 15px; font-weight: 900; margin: 0 0 10px; }
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .work-item { background: rgba(255,255,255,0.9); border: 1.8px solid var(--ink); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; }
+    .work-item strong { display: block; font-size: 12px; margin-bottom: 2px; }
+
+    .section-title { font-size: 15px; font-weight: 900; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+    .visuals-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .axes-grid { display: flex; flex-direction: column; gap: 13px; }
+    .axis-row-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+    .axis-row-top .winner { color: var(--ink); }
+    .axis-row-top .loser { color: var(--muted); font-weight: 600; }
+    .axis-bar { height: 13px; background: #EFEAE2; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; display: flex; }
+    .axis-fill-left { height: 100%; transition: width 0.7s ease; }
+    .radar-card { background: #FAF8F5; border: 2px solid var(--ink); border-radius: 16px; padding: 10px 8px 6px; text-align: center; }
+    .radar-caption { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 18px; }
+    .info-card { background: #FAF8F5; border: 2px solid var(--ink); border-radius: 16px; padding: 13px 14px; }
+    .info-card.full { grid-column: 1 / -1; }
+    .info-card h4 { margin: 0 0 6px; font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 5px; }
+    .info-card p { margin: 0; font-size: 13.5px; color: #3D3834; line-height: 1.55; }
+    .match-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .match-chip { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 10px; padding: 5px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .action-grid .span-2 { grid-column: 1 / -1; }
+
+    /* CP Match */
+    .cp-pair-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .cp-person-box { background: #FAF8F5; border: 2px solid var(--ink); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .cp-heart { font-size: 28px; text-align: center; }
+    .cp-result-card { margin-top: 18px; border: 2.5px solid var(--ink); border-radius: 20px; overflow: hidden; background: #FFFFFF; box-shadow: var(--hard-shadow); display: none; }
+    .cp-result-card.visible { display: block; animation: fadeSlideUp 0.35s ease; }
+    .cp-banner { padding: 20px; background: linear-gradient(135deg, #FCE7F3 0%, #FEF3C7 100%); border-bottom: 2.5px solid var(--ink); text-align: center; }
+    .cp-score-big { font-size: 52px; font-weight: 900; line-height: 1; color: #DB2777; margin: 6px 0; }
+    .cp-pair-avatars { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+    .cp-mini-avatar { width: 66px; height: 66px; background: #FFFFFF; border: 2.5px solid var(--ink); border-radius: 18px; padding: 4px; box-shadow: 2px 2px 0 var(--ink); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(28, 25, 23, 0.62);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      padding: 14px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 2.5px solid var(--ink); border-radius: 22px;
+      box-shadow: 6px 6px 0 var(--ink); width: 100%; max-width: 580px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header { padding: 14px 18px; border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; background: #FAF8F5; gap: 8px; }
+    .modal-header h3 { margin: 0; font-size: 15.5px; font-weight: 900; }
+    .modal-body { padding: 18px; overflow-y: auto; }
+
+    .poster-tabs { display: flex; justify-content: center; gap: 7px; margin-bottom: 14px; flex-wrap: wrap; }
+    .poster-tab { border: 2px solid var(--ink); background: #FAF8F5; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .poster-tab.active { background: var(--ink); color: #FFFFFF; box-shadow: 2px 2px 0 var(--gold); }
+    .poster-preview-wrap { text-align: center; }
+    .poster-preview-img { max-width: 100%; max-height: 55vh; border-radius: 16px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin-bottom: 14px; }
+
+    .code-input-big {
+      width: 100%; padding: 14px 16px; font-size: 18px; font-weight: 900; text-align: center;
+      letter-spacing: 2px; text-transform: uppercase; border: 2.5px solid var(--ink);
+      border-radius: 14px; background: #FFFDF7; outline: none; margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .code-input-big:focus { box-shadow: 3px 3px 0 var(--ink); }
+    .code-err { color: #DC2626; font-size: 12.5px; font-weight: 800; min-height: 20px; margin-bottom: 8px; text-align: center; }
+    .shop-guide-box {
+      margin-top: 14px; padding: 12px 14px; background: #FAF8F5;
+      border: 1.8px dashed #C7BFB4; border-radius: 14px; font-size: 12.5px; color: #57534E;
+    }
+
+    /* Energy Capsule Modal */
+    .fortune-box { text-align: center; padding: 8px 4px; }
+    .fortune-tube { font-size: 60px; display: inline-block; margin-bottom: 10px; cursor: pointer; }
+    .fortune-tube.shaking { animation: shakeTube 0.45s ease-in-out 2; }
+    @keyframes shakeTube { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-16deg) translateY(-6px); } 75% { transform: rotate(16deg) translateY(-6px); } }
+    .fortune-card { background: #FFFDF7; border: 2.5px solid var(--ink); border-radius: 18px; padding: 16px; box-shadow: 4px 4px 0 var(--ink); text-align: left; margin-top: 12px; }
+    .fortune-grade { display: inline-block; background: #7C3AED; color: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 12px; font-weight: 900; margin-bottom: 8px; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 1200; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .reaction-bubble {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%) scale(0.9);
+      background: #FEF08A; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 900;
+    }
+    .reaction-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    @media (max-width: 580px) {
+      .card { padding: 20px 16px; }
+      .result-banner, .result-body { padding: 18px 16px; }
+      .visuals-grid, .info-grid, .mode-grid, .quick-strips, .work-grid, .cp-pair-row, .perks-list { grid-template-columns: 1fr; }
+      .mascot-box { width: 86px; height: 86px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="reaction-bubble" class="reaction-bubble"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="brand-home">
+        <span class="brand-dot"></span>
+        <span id="top-brand-title">MBTI 灵魂说明书</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn accent-pill" id="btn-nav-cp">💘 双人CP</button>
+        <button class="icon-btn vip-btn" id="btn-top-vip">🔑 兑换解锁</button>
+        <button class="icon-btn" id="btn-sound" title="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME -->
+    <main id="screen-home" class="screen active">
+      <div class="card">
+        <div id="home-vip-strip" class="vip-strip">
+          <div class="vip-strip-left">
+            <span id="vip-strip-icon">👑</span>
+            <span id="vip-strip-text">已有小红书兑换码？点此提前激活典藏版全权限</span>
+          </div>
+          <span id="vip-strip-cta" class="vip-strip-cta">输入兑换码</span>
+        </div>
+
+        <div class="hero-badge">✨ 2026 典藏互动版 · 情景测试 + 深度报告 + 5款高清海报</div>
+        <h1 class="hero-title">
+          解锁你的<span class="highlight">专属灵魂说明书</span><br />
+          看透另一个隐藏的自己
+        </h1>
+        <p class="hero-sub">
+          免费体验沉浸式情景答题并预览人格原型；输入专属兑换码即可一键解锁完整黑化形态、职场/恋爱档案、超长诊断书长图与无限次双人 CP 契合度测算。
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card active" data-mode="full">
+            <span class="mode-emoji">🎭</span>
+            <div>
+              <span class="mode-name">完整灵魂剧场</span>
+              <span class="mode-desc">16幕 · 日常深度精准版</span>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="work">
+            <span class="mode-hot">HOT</span>
+            <span class="mode-emoji">💼</span>
+            <div>
+              <span class="mode-name">打工人职场版</span>
+              <span class="mode-desc">8幕 · 工位生存与反内耗</span>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="love">
+            <span class="mode-hot pink">甜度MAX</span>
+            <span class="mode-emoji">💕</span>
+            <div>
+              <span class="mode-name">恋爱心动专版</span>
+              <span class="mode-desc">8幕 · 暧昧/约会/亲密关系</span>
+            </div>
+          </div>
+          <div class="mode-card" data-mode="quick">
+            <span class="mode-emoji">⚡</span>
+            <div>
+              <span class="mode-name">30秒极速体验</span>
+              <span class="mode-desc">8幕 · 快速测出核心原型</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-strips">
+          <div class="mini-strip cp-bg" id="btn-home-cp">
+            <span>💘 双人 CP 契合度测算</span>
+            <span>进入 →</span>
+          </div>
+          <div class="mini-strip energy-bg" id="btn-open-energy">
+            <span>🎁 今日性格能量盲盒</span>
+            <span>拆盒 →</span>
+          </div>
+        </div>
+
+        <div class="perks-box">
+          <div class="perks-title">👑 典藏版权益一览（一次兑换，本机永久畅玩）</div>
+          <div class="perks-list">
+            <span>✅ 4大剧场无限次重测</span>
+            <span>✅ 电量&lt;5%隐藏黑化形态</span>
+            <span>✅ 职场工位 + 恋爱心动全档案</span>
+            <span>✅ 六维雷达 + 超长诊断书长图</span>
+            <span>✅ 4款 3:4 网红海报高清保存</span>
+            <span>✅ 无限次双人 CP 测算与海报</span>
+          </div>
+        </div>
+
+        <div class="nickname-box">
+          <label class="nickname-label" for="input-nickname">你的专属昵称（将定制印制在你的高清海报与长图报告上）</label>
+          <input id="input-nickname" class="nickname-input" type="text" maxlength="16" placeholder="输入你的名字或网名（可选）..." />
+        </div>
+
+        <button class="btn-primary" id="btn-start">
+          <span id="btn-start-label">🚀 免费开始答题 · 完整灵魂剧场（16幕）</span>
+        </button>
+
+        <div id="history-bar" class="history-bar">
+          <div class="history-title">🕒 我的测试档案记录（点击随时回看）</div>
+          <div id="history-chips" class="history-chips"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progress-label">剧场第 1 / 16 幕</span>
+          <span id="axis-chip" class="axis-chip">⚡ 社交电量</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="q-emoji" class="question-emoji">🍻</div>
+        <div id="q-scene" class="scene-tag">SCENE 01</div>
+        <h2 id="q-text" class="question-text">题目加载中...</h2>
+        <div id="options-list" class="options-list"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-secondary" id="btn-prev">← 上一幕</button>
+          <span class="quiz-hint">随第一直觉选择最准哦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ANALYZING -->
+    <section id="screen-analyzing" class="screen">
+      <div class="card analyzing-card">
+        <div class="spinner-orbit">🧠</div>
+        <h2 style="margin:0 0 8px;font-size:22px;font-weight:900;">正在生成你的典藏灵魂报告...</h2>
+        <div id="analyzing-log" class="analyzing-log">正在测算四维性格倾向...</div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="result-hero">
+        <!-- FREE PREVIEW HEADER -->
+        <div id="result-banner" class="result-banner">
+          <div class="result-top-row">
+            <span id="res-owner" class="result-owner">✨ 你的专属灵魂档案</span>
+            <span id="res-group" class="result-group-badge">绿人 · 外交家</span>
+          </div>
+
+          <div class="result-identity">
+            <div>
+              <h1 id="res-code" class="result-code">ENFP</h1>
+              <div id="res-title" class="result-archetype">竞选者 · 快乐修勾</div>
+              <div id="res-sub" class="result-nickname">「人类高质量灵感永动机」</div>
+            </div>
+            <div id="res-mascot" class="mascot-box"></div>
+          </div>
+
+          <div id="res-tags" class="result-tags"></div>
+        </div>
+
+        <div class="result-body">
+          <div id="res-quote" class="quote-box"></div>
+
+          <h3 class="section-title">📊 四维灵魂成分表</h3>
+          <div class="visuals-grid">
+            <div id="axes-grid" class="axes-grid"></div>
+            <div class="radar-card">
+              <div id="radar-wrap"></div>
+              <div class="radar-caption">六维人格潜能雷达</div>
+            </div>
+          </div>
+
+          <!-- VIP GATED DEEP REPORT AREA -->
+          <div id="vip-gated-wrap" class="vip-gated-wrap locked">
+            <div class="vip-lock-overlay">
+              <div class="lock-card">
+                <span class="lock-price-tag">👑 典藏完整版 · ¥9.9 一次解锁永久畅玩</span>
+                <h3 style="margin:0 0 6px;font-size:18px;font-weight:900;">你的深度灵魂档案已生成！</h3>
+                <p style="margin:0;font-size:13px;color:var(--muted);">输入兑换码，立即解锁以下全部专属内容：</p>
+                <div class="lock-checklist">
+                  <span>🪫 电量低于 5% 的【隐藏黑化形态】完整解析</span>
+                  <span>💼 职场工位人设 + 💕 恋爱动心/下头全档案</span>
+                  <span>📜 一键保存【超长版完整灵魂诊断书长图】</span>
+                  <span>🧾 4 款 3:4 高清海报（便利店小票/黑金卡/手账）</span>
+                  <span>💘 无限次【双人 CP 契合度测算 + 双人纪念海报】</span>
+                </div>
+                <button class="btn-gold" id="btn-unlock-from-result">🔑 输入兑换码 · 立即解锁全部</button>
+                <p id="lock-shop-hint" style="margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:700;"></p>
+              </div>
+            </div>
+
+            <div class="vip-gated-content">
+              <div id="dual-state-box" class="mode-switch-box">
+                <div class="mode-switch-head">
+                  <span id="dual-state-title" class="mode-switch-title">☀️ 满电日常形态（正常营业中）</span>
+                  <button id="btn-toggle-dark" class="toggle-pill">🪫 切换：电量低于5%黑化形态</button>
+                </div>
+                <p id="dual-state-text" class="mode-switch-text"></p>
+              </div>
+
+              <div id="special-card" class="special-card">
+                <div class="special-tabs">
+                  <button class="special-tab active" data-sp="work">💼 职场工位人设</button>
+                  <button class="special-tab" data-sp="love">💕 恋爱心动档案</button>
+                </div>
+                <div id="special-headline" class="special-headline"></div>
+                <div id="special-grid" class="work-grid"></div>
+              </div>
+
+              <h3 class="section-title">🔍 深度人格解剖</h3>
+              <div class="info-grid">
+                <div class="info-card">
+                  <h4>✨ 高光隐藏技能</h4>
+                  <p id="res-superpower"></p>
+                </div>
+                <div class="info-card">
+                  <h4>🚨 社死/内耗名场面</h4>
+                  <p id="res-weakness"></p>
+                </div>
+                <div class="info-card">
+                  <h4>🔋 最佳回血方式</h4>
+                  <p id="res-recharge"></p>
+                </div>
+                <div class="info-card">
+                  <h4>🍀 专属好心情小物</h4>
+                  <p id="res-lucky"></p>
+                </div>
+                <div class="info-card full">
+                  <h4>💘 天选灵魂拍档（点击直接测你们的契合度）</h4>
+                  <div id="res-matches" class="match-chips"></div>
+                </div>
+              </div>
+
+              <div class="action-grid">
+                <button class="btn-primary span-2" id="btn-poster">🖼️ 生成高清海报 & 超长版诊断书长图（5款任选）</button>
+                <button class="btn-secondary" id="btn-go-cp-from-res">💘 测我和 TA 的 CP 契合度</button>
+                <button class="btn-secondary" id="btn-copy">📋 复制小红书晒图文案</button>
+                <button class="btn-secondary span-2" id="btn-retry">🔄 返回首页 / 体验其他剧本</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: CP MATCH CALCULATOR -->
+    <section id="screen-cp" class="screen">
+      <div class="card">
+        <div class="hero-badge" style="background:#FCE7F3;">💘 双人灵魂实验室 · 情侣 / 闺蜜 / 职场搭子</div>
+        <h2 style="margin:0 0 6px;font-size:23px;font-weight:900;">测测你们的 MBTI 契合度！</h2>
+        <p style="margin:0 0 18px;font-size:13.5px;color:var(--muted);">
+          选出两个人的 MBTI 与昵称，生成专属化学反应报告与 3:4 双人纪念海报。
+        </p>
+
+        <div class="cp-pair-row">
+          <div class="cp-person-box">
+            <label class="nickname-label" style="margin:0;">主角 A</label>
+            <input id="cp-name-a" class="nickname-input" style="padding:9px 12px;font-size:13.5px;" maxlength="12" placeholder="昵称（如：我）" />
+            <select id="cp-type-a" class="select-input" style="padding:9px 12px;font-size:14px;"></select>
+          </div>
+          <div class="cp-heart">💘</div>
+          <div class="cp-person-box">
+            <label class="nickname-label" style="margin:0;">主角 B</label>
+            <input id="cp-name-b" class="nickname-input" style="padding:9px 12px;font-size:13.5px;" maxlength="12" placeholder="昵称（如：TA）" />
+            <select id="cp-type-b" class="select-input" style="padding:9px 12px;font-size:14px;"></select>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="btn-calc-cp">✨ 立即测算双人灵魂契合度</button>
+
+        <div id="cp-result-card" class="cp-result-card">
+          <div class="cp-banner">
+            <div class="cp-pair-avatars">
+              <div id="cp-avatar-a" class="cp-mini-avatar"></div>
+              <span style="font-size:22px;font-weight:900;">×</span>
+              <div id="cp-avatar-b" class="cp-mini-avatar"></div>
+            </div>
+            <div id="cp-pair-label" style="font-size:14px;font-weight:900;">ENFP × INTJ</div>
+            <div id="cp-score" class="cp-score-big">96%</div>
+            <div id="cp-rank" style="font-size:18px;font-weight:900;margin-bottom:4px;">天选宿命灵魂拍档</div>
+            <div id="cp-tagline" style="font-size:13px;color:#57534E;font-weight:700;"></div>
+          </div>
+
+          <div style="padding:18px;">
+            <div class="info-grid" style="margin-bottom:14px;">
+              <div class="info-card full"><h4>⚡ 化学反应解析</h4><p id="cp-chemistry"></p></div>
+              <div class="info-card"><h4>🍬 高甜/默契名场面</h4><p id="cp-sweet"></p></div>
+              <div class="info-card"><h4>💣 易踩雷/拌嘴预警</h4><p id="cp-clash"></p></div>
+              <div class="info-card full"><h4>🛡️ 关系保鲜秘籍</h4><p id="cp-tip"></p></div>
+            </div>
+            <div class="action-grid">
+              <button class="btn-primary span-2" id="btn-cp-poster">🖼️ 生成 3:4 双人 CP 纪念海报</button>
+              <button class="btn-secondary" id="btn-cp-copy">📋 复制双人报告文案</button>
+              <button class="btn-secondary" id="btn-cp-random">🎲 随机换一对测</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: VIP CODE UNLOCK -->
+  <div id="modal-vip" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>🔑 兑换解锁 · 典藏版全权限</h3>
+        <button class="icon-btn" data-close="modal-vip">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+          请输入你在小红书下单后收到的专属兑换码（例如 <code>KC26-XXXX-YYYY</code>），激活后本设备永久畅享全部典藏报告与高清海报！
+        </p>
+        <input id="vip-code-input" class="code-input-big" type="text" maxlength="24" placeholder="KC26-XXXX-YYYY" autocomplete="off" />
+        <div id="vip-code-err" class="code-err"></div>
+        <button class="btn-gold" id="btn-submit-vip">✨ 立即验证并解锁全部权益</button>
+        <div class="shop-guide-box">
+          <strong>🛍️ 还没有兑换码？</strong><br />
+          <span id="modal-shop-guide"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POSTER STUDIO -->
+  <div id="modal-poster" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="poster-modal-title">🖼️ 你的专属典藏海报</h3>
+        <button class="icon-btn" data-close="modal-poster">✕ 关闭</button>
+      </div>
+      <div class="modal-body poster-preview-wrap">
+        <div id="poster-tabs" class="poster-tabs">
+          <button class="poster-tab active" data-style="long">📜 完整诊断长图</button>
+          <button class="poster-tab" data-style="receipt">🧾 便利店小票</button>
+          <button class="poster-tab" data-style="cream">🎨 奶油手账卡</button>
+          <button class="poster-tab" data-style="dark">🖤 黑金 VIP</button>
+          <button class="poster-tab" data-style="cover">🔥 晒图封面卡</button>
+        </div>
+        <img id="poster-img" class="poster-preview-img" alt="MBTI 专属海报" />
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-download-poster" style="width:auto;padding:12px 24px;">⬇️ 保存高清 PNG 到手机/电脑</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">手机端也可以直接<strong>长按上方图片</strong>保存至相册发小红书/朋友圈</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAILY ENERGY CAPSULE (XHS-COMPLIANT) -->
+  <div id="modal-energy" class="modal-backdrop">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>🎁 今日性格能量盲盒</h3>
+        <button class="icon-btn" data-close="modal-energy">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="fortune-box">
+          <div id="fortune-tube" class="fortune-tube" title="点我拆开今日灵感盲盒">🎁</div>
+          <div style="margin-bottom:10px;">
+            <button class="btn-primary" id="btn-draw-fortune" style="width:auto;padding:10px 24px;">✨ 拆开今日情绪灵感卡</button>
+          </div>
+          <div id="fortune-result" class="fortune-card" style="display:none;">
+            <span id="fortune-grade" class="fortune-grade">SSR · 满电状态</span>
+            <h4 id="fortune-headline" style="margin:0 0 8px;font-size:17px;font-weight:900;"></h4>
+            <p id="fortune-msg" style="margin:0 0 12px;font-size:13.5px;color:#3F3A36;"></p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;">
+              <div style="background:#ECFDF5;border:1.5px solid #1C1917;border-radius:10px;padding:8px;"><strong>✅ 推荐充电动作：</strong><span id="fortune-do"></span></div>
+              <div style="background:#FEF2F2;border:1.5px solid #1C1917;border-radius:10px;padding:8px;"><strong>🚫 建议避雷行为：</strong><span id="fortune-dont"></span></div>
+            </div>
+            <div style="margin-top:10px;font-size:12.5px;font-weight:800;color:#7C3AED;" id="fortune-ally"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       0. SELLER CONFIGURATION (修改这里即可换成你的小红书店铺名)
+       ============================================================ */
+    const SITE_CONFIG = {
+      brandName: '看见此刻 · MBTI 灵魂说明书',
+      posterFooterCta: '测同款：jiezi.site/mbti',
+      shopGuideText: '打开小红书搜索【看见此刻】，下单 ¥9.9 典藏版即可 1 秒自动获取专属解锁码！',
+      // 密钥盐（已与本地 admin-keygen.html 同步）
+      keyPrefix: 'KC26',
+      keySalt: 'JZ_MBTI_2026_PROD_9K7X2M8Q',
+      // 店主内部体验万能码（自测完成后可设为空字符串 '' 关闭）
+      ownerMasterCode: 'KC26-BOSS-2026'
+    };
+
+    /* ============================================================
+       1. PURE-FRONTEND REDEEM CODE VALIDATOR (Matches admin-keygen.html)
+       ============================================================ */
+    const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+    function computeCodeCheck(body4) {
+      const input = `${SITE_CONFIG.keyPrefix}-${body4}#${SITE_CONFIG.keySalt}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 ^= (ch + i * 31);
+        h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+      }
+      const mix = ((h1 ^ (h2 >>> 5)) >>> 0);
+      let out = '';
+      let v = mix;
+      for (let i = 0; i < 4; i++) {
+        out += CODE_ALPHABET[v % CODE_ALPHABET.length];
+        v = Math.floor(v / CODE_ALPHABET.length) + ((h2 >>> (i * 6)) & 31);
+      }
+      return out;
+    }
+
+    function verifyRedeemCode(raw) {
+      const clean = (raw || '').trim().toUpperCase().replace(/[\s_]+/g, '-');
+      if (SITE_CONFIG.ownerMasterCode && clean === SITE_CONFIG.ownerMasterCode.toUpperCase()) return true;
+      const parts = clean.split('-');
+      if (parts.length !== 3) return false;
+      const [prefix, body4, check4] = parts;
+      if (prefix !== SITE_CONFIG.keyPrefix) return false;
+      if (body4.length !== 4 || check4.length !== 4) return false;
+      for (const ch of body4) if (!CODE_ALPHABET.includes(ch)) return false;
+      return computeCodeCheck(body4) === check4;
+    }
+
+    /* ============================================================
+       2. SOUND FX
+       ============================================================ */
+    const SoundFX = {
+      enabled: true, ctx: null,
+      ensure() {
+        if (!this.enabled) return null;
+        if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ctx = new C(); }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        return this.ctx;
+      },
+      playTone(freq, duration = 0.09, type = 'sine', vol = 0.075, delay = 0) {
+        const ctx = this.ensure(); if (!ctx) return;
+        const now = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + duration + 0.02);
+      },
+      click() { this.playTone(520, 0.07, 'triangle', 0.07); },
+      select() { this.playTone(587.33, 0.08, 'sine', 0.07, 0); this.playTone(783.99, 0.11, 'sine', 0.06, 0.045); },
+      fanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.playTone(f, 0.22, 'triangle', 0.08, i * 0.08)); }
+    };
+
+    /* ============================================================
+       3. QUESTION PACKS (Daily 16 + Work 8 + Love 8)
+       ============================================================ */
+    const DAILY_QUESTIONS = [
+      { axis: 'EI', axisName: '⚡ 社交电量', weight: 1.07, emoji: '🍻', scene: 'SCENE 01 · 周五晚 20:30', text: '辛苦一周刚瘫在沙发上，群里突然喊「临时组局吃夜宵，来不来！还有几个你不认识的新朋友」——', options: [
+        { title: '冲！已经开始挑衣服了', sub: '人越多越热闹，认识新朋友简直是回血神药！', score: 3, react: '⚡ 社牛雷达已启动！' },
+        { title: '看情况，熟人在我就去凑个热闹', sub: '出门前会纠结五分钟，到了现场还挺开心', score: 1, react: '✨ 灵活社交变色龙' },
+        { title: '婉拒了哈，还是回家刷剧更香', sub: '一想到要和陌生人寒暄，电量瞬间掉到 1%', score: -1, react: '🛋️ 沙发封印解除失败' },
+        { title: '直接已读不回或秒编借口', sub: '谢邀，今晚的灵魂只属于我自己和外卖', score: -3, react: '🔋 居家充电模式 MAX' }
+      ]},
+      { axis: 'SN', axisName: '🔭 脑洞频道', weight: 1.07, emoji: '☁️', scene: 'SCENE 02 · 地铁靠窗位', text: '发呆时抬头看见窗外一朵奇形怪状的云，你脑子里第一时间飘过的是？', options: [
+        { title: '「这云好厚，待会儿怕是要下雨」', sub: '顺便看一眼天气预报，检查包里带没带伞', score: 3, react: '🌂 务实防雨大师' },
+        { title: '「挺好看的，拍张照发朋友圈」', sub: '构图调色一气呵成，记录当下真实的美好', score: 1, react: '📸 活在当下捕捉者' },
+        { title: '「像一只正在逃跑的肥柴犬！」', sub: '顺便给它编了一段从云端出逃的冒险故事', score: -1, react: '🎨 联想力悄悄溢出' },
+        { title: '「如果云是外星人的伪装观察站呢？」', sub: '30秒内脑补完一部科幻大片', score: -3, react: '🛸 脑洞突破大气层' }
+      ]},
+      { axis: 'TF', axisName: '⚖️ 决策引擎', weight: 1.07, emoji: '📞', scene: 'SCENE 03 · 凌晨 00:40', text: '好朋友哭着打来电话：「我明知道 TA 对我不好，可我还是忍不住原谅了，我是不是很傻？」', options: [
+        { title: '冷静复盘：列三条客观事实帮 TA 醒脑', sub: '「先别哭，我们理性分析下这段关系的沉没成本」', score: 3, react: '🧊 人间清醒手术刀' },
+        { title: '先安慰两句，然后火速给出行动建议', sub: '心疼归心疼，但解决问题才是真正的爱', score: 1, react: '🛠️ 温柔破局军师' },
+        { title: '先陪着一起骂对方，情绪价值拉满', sub: '「你才不傻！错的是不懂珍惜你的人！」', score: -1, react: '🫶 满分共情小天使' },
+        { title: '听着听着自己眼眶也红了', sub: '完全能感受到 TA 的委屈，只想立刻去抱抱 TA', score: -3, react: '💧 顶级共鸣雷达' }
+      ]},
+      { axis: 'JP', axisName: '🧭 人生节奏', weight: 1.07, emoji: '✈️', scene: 'SCENE 04 · 假期倒计时', text: '下个月终于要去心心念念的城市旅行了！你的攻略准备状态通常是？', options: [
+        { title: 'Excel / 备忘录精确到每小时与 Plan B', sub: '哪家店几点排队、地铁几号口出来，全部稳稳拿捏', score: 3, react: '📋 导游见了都喊师傅' },
+        { title: '定好机酒和必去清单，留一点自由发挥', sub: '大框架必须稳，小细节可以随心情微调', score: 1, react: '🗺️ 优雅半计划派' },
+        { title: '收藏了 88 篇攻略但一篇都没排进日程', sub: '到了当地打开地图，走到哪算哪，惊喜全靠偶遇', score: -1, react: '🎲 随性骰子已掷出' },
+        { title: '出发前一晚才开始疯狂塞行李箱', sub: '「有手机、身份证和钱包，这不就够了吗？」', score: -3, react: '🌪️ 极致随性冒险家' }
+      ]},
+      { axis: 'EI', axisName: '⚡ 社交电量', weight: 1.03, emoji: '🛗', scene: 'SCENE 05 · 狭小电梯间', text: '电梯里突然走进一位半熟不熟的同事/同学，空气安静了 3 秒钟——', options: [
+        { title: '主动破冰，从天气聊到午饭吃啥', sub: '只要我不尴尬，空气就永远不会凝固', score: 3, react: '🎙️ 破冰界永动机' },
+        { title: '微笑打个招呼，对方接话就顺着聊', sub: '礼貌在线，气氛自然就好', score: 1, react: '🙂 礼貌社交模范生' },
+        { title: '微微点头，然后立刻低头狂刷手机', sub: '其实屏幕上什么都没看，只在默念快到楼层', score: -1, react: '📱 假装很忙战术' },
+        { title: '戴上耳机进入结界，祈祷对方没看见我', sub: '我的脚趾已经在鞋里抠出三室一厅了', score: -3, react: '🫥 隐身斗篷开启' }
+      ]},
+      { axis: 'SN', axisName: '🔭 脑洞频道', weight: 1.03, emoji: '🍜', scene: 'SCENE 06 · 深夜点外卖', text: '打开外卖软件，发现一家新开的神秘小店，名字巨文艺但没有实拍图，你会？', options: [
+        { title: '划走！老老实实点常吃的那家满分店', sub: '饿着肚子绝不拿晚饭做高风险实验', score: 3, react: '🛡️ 稳妥干饭人' },
+        { title: '先翻差评和月销量，确认靠谱再下单', sub: '需要看得见摸得着的证据才能安心', score: 1, react: '🔍 细节质检员' },
+        { title: '有点意思！盲猜一个最奇怪的菜名试试', sub: '万一挖到宝藏神店了呢，踩雷也算段子素材', score: -1, react: '✨ 好奇心干饭' },
+        { title: '直接脑补店主是个隐退江湖的传奇厨师', sub: '冲着这个神秘氛围感，今天必须下单！', score: -3, react: '🌙 氛围感首席买单官' }
+      ]},
+      { axis: 'TF', axisName: '⚖️ 决策引擎', weight: 1.03, emoji: '🧩', scene: 'SCENE 07 · 小组协作翻车', text: '一起做项目时，队友辛辛苦苦通宵交上来的方案，结果核心逻辑完全跑偏了——', options: [
+        { title: '直截了当指出漏洞，马上一起改', sub: '对事不对人，拖延着不改最后大家一起遭殃', score: 3, react: '⚡ 效率直球选手' },
+        { title: '先肯定辛苦，再一条条列出修改清单', sub: '把问题拆清楚，让对方知道怎么改最快', score: 1, react: '📐 理性与体面兼顾' },
+        { title: '委婉绕三个弯表达，生怕伤到对方自尊', sub: '「哇这里创意很棒！不过我们微调下方向会不会更好？」', score: -1, react: '🕊️ 高情商缓冲垫' },
+        { title: '纠结到内耗，甚至想干脆自己偷偷帮 TA 重写', sub: '一想到对方通宵的心血被否定就于心不忍', score: -3, react: '🫧 温柔老好人警报' }
+      ]},
+      { axis: 'JP', axisName: '🧭 人生节奏', weight: 1.03, emoji: '⏰', scene: 'SCENE 08 · 距离 DDL 还有 3 天', text: '一个重要任务距离截止时间还剩 72 小时，此时你的进度条在哪里？', options: [
+        { title: '早已完成 90%，正在优雅地做最终润色', sub: '拖到最后一刻？我的心脏绝对受不了', score: 3, react: '🏆 反拖延模范标兵' },
+        { title: '按每天的计划推进到 60%，一切尽在掌握', sub: '稳扎稳打，留出一天缓冲期防意外', score: 1, react: '📊 节奏掌控大师' },
+        { title: '新建了文件夹，正在刷视频寻找「灵感」', sub: '不慌，大脑已经在后台潜意识里思考过了', score: -1, react: '💡 潜意识加班中' },
+        { title: 'DDL 前 6 小时肾上腺素狂飙，原地封神', sub: '平时效率 10%，死线面前我就是超人！', score: -3, react: '🔥 DDL 终极战神' }
+      ]},
+      { axis: 'EI', axisName: '⚡ 社交电量', weight: 0.99, emoji: '🎤', scene: 'SCENE 09 · 聚会高潮', text: '参加完一场超嗨的 10 人大聚会回家后，你的真实体感是？', options: [
+        { title: '意犹未尽！还想拉大家去吃第二顿续摊', sub: '太快乐了，感觉自己像刚充满电的电池', score: 3, react: '🎉 派对永动机' },
+        { title: '开心且满足，顺手发条九宫格回味一下', sub: '今天玩得很棒，明天正常切换日常', score: 1, react: '🌈 均衡能量管理' },
+        { title: '虽然玩得开心，但现在谁也别跟我说话', sub: '需要立刻关灯静躺 2 小时恢复出厂设置', score: -1, react: '🪫 社交过载散热中' },
+        { title: '感觉未来三天都不想再见到任何人类', sub: '在聚会后半段我的灵魂其实已经提前回家了', score: -3, react: '🛸 灵魂早已瞬移归巢' }
+      ]},
+      { axis: 'SN', axisName: '🔭 脑洞频道', weight: 0.99, emoji: '📖', scene: 'SCENE 10 · 拆开新买的网红小家电', text: '买了一件功能复杂的神仙小家电，拆开快递盒后的第一步操作是？', options: [
+        { title: '老老实实逐页看说明书，按步骤操作', sub: '规范流程能避免 99% 的翻车，安全第一', score: 3, react: '📘 说明书忠实信徒' },
+        { title: '快速扫一眼核心按键图，立马上手测试', sub: '实操一遍比看字记得牢多了', score: 1, react: '🔧 实战派体验官' },
+        { title: '先凭直觉乱按一通，研究它还能怎么魔改', sub: '「说明书？等我按出报错代码再看吧」', score: -1, react: '🧪 野生功能探索家' },
+        { title: '一边拆箱一边已经畅想出未来一周的精致生活', sub: '东西还没插电，小红书打卡图已经想好了', score: -3, react: '✨ 浪漫愿景设计师' }
+      ]},
+      { axis: 'TF', axisName: '⚖️ 决策引擎', weight: 0.99, emoji: '🛍️', scene: 'SCENE 11 · 橱窗心动瞬间', text: '逛街遇到一件「颜值爆表、但毫无实用性且有点小贵」的摆件，你会怎么买单？', options: [
+        { title: '冷静三秒：算下使用频率，果断放回去', sub: '冲动消费退散，这笔钱拿去买实用好物更香', score: 3, react: '💰 钱包守护神' },
+        { title: '货比三家查测评，确定值得再考虑入手', sub: '感性心动可以，但最终签字权交给理性', score: 1, react: '🧮 精明理性买手' },
+        { title: '「千金难买我开心！」它看着我笑诶', sub: '只要能治愈我打工的疲惫，它就是无价之宝', score: -1, react: '💖 快乐无价俱乐部' },
+        { title: '已经给它起好名字并想好放在书桌 C 位了', sub: '感觉它就是命中注定在等我带回家的！', score: -3, react: '🌟 浪漫宿命买单' }
+      ]},
+      { axis: 'JP', axisName: '🧭 人生节奏', weight: 0.99, emoji: '🌧️', scene: 'SCENE 12 · 周末计划被打乱', text: '你精心约好了周六去郊外野餐，结果早上一拉开窗帘：倾盆大雨！', options: [
+        { title: '瞬间有点烦躁，立刻启动备选室内行程', sub: '原计划泡汤很不爽，必须马上重建秩序感', score: 3, react: '🛡️ 秩序迅速修复' },
+        { title: '叹口气，重新商量改去咖啡馆或看电影', sub: '有点小遗憾，但换个明确安排也能很开心', score: 1, react: '☕ 优雅切换备选案' },
+        { title: '太好了！合法躺平追剧听雨声的一天', sub: '老天爷都在劝我摆烂，那我就不客气啦', score: -1, react: '☔ 雨天躺平爱好者' },
+        { title: '灵机一动：干脆在家铺野餐布搞「客厅露营」！', sub: '意外才是最好的剧本，变数让人兴奋', score: -3, react: '🎪 随时即兴开演' }
+      ]},
+      { axis: 'EI', axisName: '⚡ 社交电量', weight: 0.95, emoji: '💭', scene: 'SCENE 13 · 灵感突袭时刻', text: '当你心里冒出一个超级绝妙的想法或烦恼时，你的第一本能是？', options: [
+        { title: '立刻找人语音/当面疯狂输出，越聊越清晰', sub: '我的大脑需要通过「说出来」来整理思路', score: 3, react: '🗣️ 边说边想型选手' },
+        { title: '先发给最铁的一两个朋友聊聊看反应', sub: '碰撞一下观点，灵感火花会更亮', score: 1, react: '💬 小圈子脑暴' },
+        { title: '自己先在脑内/备忘录盘完整了再分享', sub: '没想透之前说出来，总觉得怪怪的', score: -1, react: '📝 深度内化思考者' },
+        { title: '在精神世界里独自开了场两小时发布会', sub: '自己跟自己聊得热火朝天，最后决定先保密', score: -3, react: '🌌 内心宇宙自循环' }
+      ]},
+      { axis: 'SN', axisName: '🔭 脑洞频道', weight: 0.95, emoji: '🎬', scene: 'SCENE 14 · 电影散场讨论', text: '刚看完一部口碑极佳的悬疑电影，走出影厅你最想和朋友聊什么？', options: [
+        { title: '「那个打斗镜头和配乐太真实了，演技封神！」', sub: '偏爱具体的画面、服化道、细节彩蛋与真实质感', score: 3, react: '🎞️ 细节质感鉴赏家' },
+        { title: '「时间线严丝合缝，凶手那条线索藏得真妙」', sub: '喜欢复盘剧情脉络与前后呼应的事实证据', score: 1, react: '🔎 剧情逻辑侦探' },
+        { title: '「你觉得结尾那个开放镜头隐喻了什么？」', sub: '痴迷挖掘导演藏在台词背后的深层象征', score: -1, react: '🎭 隐喻解读大师' },
+        { title: '「如果主角当年选了另一条路，世界会怎样？」', sub: '已经从电影聊到哲学、人性与平行宇宙了', score: -3, react: '🪐 跨维度哲思选手' }
+      ]},
+      { axis: 'TF', axisName: '⚖️ 决策引擎', weight: 0.95, emoji: '🏆', scene: 'SCENE 15 · 夸夸时刻', text: '如果只能二选一，听到别人怎么夸你，最让你心里暗爽一整天？', options: [
+        { title: '「你思路太清晰了，有你在我就特别踏实！」', sub: '认可我的专业能力、效率与逻辑，比什么都管用', score: 3, react: '💎 实力派高光认可' },
+        { title: '「这个问题别人搞不定，你一眼就看出关键」', sub: '被夸聪明有眼光，嘴角直接压不住', score: 1, react: '🎯 洞察力暴击好评' },
+        { title: '「跟你在一起好舒服，你真的好懂我！」', sub: '被需要、被理解的感觉瞬间点亮整颗心', score: -1, react: '☀️ 治愈系能量满格' },
+        { title: '「你是一个非常真诚、自带光环的宝藏灵魂」', sub: '直击心灵深处的肯定，能让我开心一整个礼拜', score: -3, react: '🦋 灵魂共鸣 100%' }
+      ]},
+      { axis: 'JP', axisName: '🧭 人生节奏', weight: 0.95, emoji: '📱', scene: 'SCENE 16 · 手机桌面大揭秘', text: '现在偷偷看一眼你的手机桌面、浏览器标签页或电脑文件夹，最接近哪种画风？', options: [
+        { title: '按色系/功能严格分类，红点强迫症零容忍', sub: '看着井井有条的界面，多巴胺都会上升', score: 3, react: '✨ 极简秩序天花板' },
+        { title: '常用软件放首页，定期会顺手清理归档', sub: '大致清爽，找东西绝不超过三秒', score: 1, react: '🗂️ 实用派收纳达人' },
+        { title: '开了 47 个标签页舍不得关，桌面像灵感草稿纸', sub: '看似混乱，其实我自己知道哪个文件在哪（大概）', score: -1, react: '🌀 混沌中自有章法' },
+        { title: '未读消息 999+，找 App 全靠下拉搜索', sub: '规矩是给机器人定的，自由的灵魂不分类！', score: -3, react: '🚀 野生桌面艺术家' }
+      ]}
+    ];
+
+    const WORK_QUESTIONS = [
+      { axis: 'EI', axisName: '💼 职场社交电量', weight: 1.07, emoji: '🗣️', scene: 'WORK 01 · 周一全员脑暴会', text: '老板在会议室拍拍手：「来，大家畅所欲言，谁先分享一下新季度的点子？」空气凝固 2 秒——', options: [
+        { title: '直接开麦抢 C 位，边讲边把气氛炒热', sub: '冷场不如我来控场，说出来思路才更顺！', score: 3, react: '🎙️ 会议室破冰王者' },
+        { title: '看没人说话，笑着抛个砖引出大家讨论', sub: '既接住了老板的茬，又不显得太爱出风头', score: 1, react: '🤝 职场高情商控场' },
+        { title: '疯狂低头记笔记，祈祷老板别眼神锁定我', sub: '点子我其实想好了，能不能会后发文档给你？', score: -1, react: '📝 隐形学霸护盾' },
+        { title: '灵魂已切换飞行模式，内心默念「看不见我」', sub: '一想到要在 20 个人面前即兴发言，社恐报警', score: -3, react: '🫥 工位隐身 MAX' }
+      ]},
+      { axis: 'SN', axisName: '💼 职场思考频道', weight: 1.07, emoji: '🥧', scene: 'WORK 02 · 老板激情画大饼', text: '老板在群里激情澎湃地描绘「三年内颠覆行业生态的宏伟蓝图」，你心里的真实弹幕是？', options: [
+        { title: '「饼太大先不吃，这季度预算和人手批了吗？」', sub: '落不了地的口号都是空气，我只看真实数据', score: 3, react: '🧮 务实反饼卫士' },
+        { title: '「方向听着还行，先拆出下周要干的 3 件事」', sub: '不管愿景多宏大，脚踏实地干出来才算数', score: 1, react: '🧱 落地执行实干派' },
+        { title: '「哇！顺着这个趋势好像能延伸出 5 个新玩法！」', sub: '虽然知道有画饼成分，但新概念真的让人脑洞痒痒', score: -1, react: '💡 趋势灵感捕捉器' },
+        { title: '已经脑补出未来产品长啥样，甚至想好了 Slogan', sub: '别管现实多骨感，我已经被这个未来感点燃了！', score: -3, react: '🚀 未来愿景架构师' }
+      ]},
+      { axis: 'TF', axisName: '💼 职场决策引擎', weight: 1.07, emoji: '🍳', scene: 'WORK 03 · 跨部门甩锅现场', text: '周五下午 5 点，隔壁部门同事在 50 人大群里委婉暗示「项目延期是因为你这边配合不够及时」——', options: [
+        { title: '冷静甩出时间线截图 + 邮件记录，精准反杀', sub: '情绪没用，用事实和证据把锅优雅地焊回去', score: 3, react: '⚖️ 证据链反杀战神' },
+        { title: '群里简明澄清事实，私下沟通把后续卡点解决', sub: '先守住底线，再把事儿推完，不搞无意义扯皮', score: 1, react: '🛡️ 理性体面双全' },
+        { title: '先私聊对方温和沟通，生怕在群里闹僵太难看', sub: '虽然心里委屈得要命，但还是想保住表面和谐', score: -1, react: '🕊️ 职场和平维护者' },
+        { title: '越想越气又不好意思撕破脸，独自在工位内耗', sub: '晚上躺床上才想出 10 句绝杀回复气得捶枕头', score: -3, react: '💢 深夜脑内辩论冠军' }
+      ]},
+      { axis: 'JP', axisName: '💼 工位推进节奏', weight: 1.07, emoji: '📩', scene: 'WORK 04 · 下班前 10 分钟改需求', text: '刚收拾好包准备打卡下班，甲方发来消息：「方案很棒，但能结合第一版再微调一版吗，明早要」——', options: [
+        { title: '血压瞬间拉满！最讨厌计划好的节奏被打乱', sub: '立刻评估工作量，定好明确边界与交付时间表', score: 3, react: '📏 秩序红线已触发' },
+        { title: '叹口气列出修改清单，速战速决搞定再回家', sub: '留个尾巴过夜心里不踏实，干完彻底清空待办', score: 1, react: '✅ 清单强迫症发作' },
+        { title: '「行吧！正好灵感来了，说不定改出个神仙版」', sub: '顺手点杯奶茶，边听歌边随性大改一通', score: -1, react: '🧋 灵活应变大师' },
+        { title: '先回复「收到！」，回家吃完饭半夜突击爆发', sub: '谁规定非要在工位改？深夜才是我的巅峰状态！', score: -3, react: '🌙 深夜突击艺术家' }
+      ]},
+      { axis: 'EI', axisName: '💼 职场社交电量', weight: 1.01, emoji: '🏕️', scene: 'WORK 05 · 部门团建投票', text: 'HR 在群里发起季度团建投票，你会把神圣的一票投给哪一项？', options: [
+        { title: '剧本杀 / KTV / 轰趴聚餐！大家一起嗨才好玩', sub: '平时敲键盘太闷了，终于能借机认识新同事了', score: 3, react: '🎉 部门氛围组组长' },
+        { title: '轻松吃顿好吃的自助餐，吃完自由活动', sub: '联络下感情挺好的，别搞尴尬破冰游戏就行', score: 1, react: '🍣 干饭社交平衡派' },
+        { title: '安静看场电影或手工 DIY，全程不用怎么说话', sub: '各自专注手里的小物件，社恐友好度 100%', score: -1, react: '🎨 静音团建爱好者' },
+        { title: '请把团建经费直接折现打我卡上，谢谢老板！', sub: '放我半天假回家睡觉，就是最大的关怀', score: -3, react: '💸 折现党终身会员' }
+      ]},
+      { axis: 'SN', axisName: '💼 职场思考频道', weight: 1.01, emoji: '📊', scene: 'WORK 06 · 接手陌生新业务', text: '领导把一个公司从没做过的新业务交给你牵头，你第一天会先做什么？', options: [
+        { title: '先找行业成熟案例、SOP 和历史数据抄作业', sub: '站在前人肩膀上最稳，先把基本盘跑通再说', score: 3, react: '📚 稳健方法论大师' },
+        { title: '调研一线用户真实痛点，摸清现有资源边界', sub: '脚踏实地看清现状，再决定第一步怎么迈', score: 1, react: '🔎 务实调研先锋' },
+        { title: '画一张超大的脑图，疯狂发散各种破圈新玩法', sub: '没人做过才爽啊！终于可以不按套路出牌了', score: -1, react: '🌈 破圈创意发动机' },
+        { title: '直接构想这个项目做成爆款后的终极形态', sub: '先定一个让人起鸡皮疙瘩的愿景，细节慢慢补！', score: -3, react: '✨ 天马行空造梦师' }
+      ]},
+      { axis: 'TF', axisName: '💼 职场决策引擎', weight: 1.01, emoji: '🥺', scene: 'WORK 07 · 带教新人频繁出错', text: '你带的实习生性格超级乖巧有礼貌，但已经连续第三次在同一个报表格式上犯错了——', options: [
+        { title: '严肃复盘：把标准清单贴出来，明确下次不能再犯', sub: '职场讲结果，现在心软才是对 TA 未来不负责', score: 3, react: '📋 严师出高徒派' },
+        { title: '帮 TA 建个防错检查模板，从流程上根治问题', sub: '比起批评人，升级工具和流程更高效', score: 1, react: '⚙️ 系统优化导师' },
+        { title: '笑着先安抚 TA 别紧张，再手把手温柔带一遍', sub: '谁不是从新人过来的呢，鼓励式教学进步更快', score: -1, react: '🌻 治愈系神仙前辈' },
+        { title: '看 TA 快哭了自己也心软，干脆默默帮 TA 改完了', sub: '「算了算了，下不为例哈，别给自己太大压力」', score: -3, react: '🫶 职场温柔心软神' }
+      ]},
+      { axis: 'JP', axisName: '💼 工位推进节奏', weight: 1.01, emoji: '☕', scene: 'WORK 08 · 突然多了半天空闲', text: '原定下午 3 小时的评审会临时取消了，你突然多出半天自由掌控的上班时间！', options: [
+        { title: '立刻按优先级把明后天的任务提前肝完', sub: '手里有余粮心里才不慌，提前清零待办太爽了', score: 3, react: '🏆 进度超前模范生' },
+        { title: '花 1 小时整理文件和周报，剩下的安心喝杯咖啡', sub: '劳逸结合，把节奏安排得明明白白', score: 1, react: '📅 节奏管理大师' },
+        { title: '逛逛灵感网站、刷刷行业趣闻，研究下晚饭吃啥', sub: '大脑需要自由漫游才能憋出好创意嘛', score: -1, react: '🎧 优雅灵感摸鱼党' },
+        { title: '彻底放空！甚至顺手把周末出游攻略都给看了', sub: '难得的带薪自由时光，不享受简直暴殄天物！', score: -3, react: '🐟 带薪自由灵魂' }
+      ]}
+    ];
+
+    const LOVE_QUESTIONS = [
+      { axis: 'EI', axisName: '💕 恋爱主动电量', weight: 1.07, emoji: '💌', scene: 'LOVE 01 · 刚加上心动对象微信', text: '通过朋友介绍刚加上超有好感的新朋友微信，对话框空荡荡的，你的第一反应是？', options: [
+        { title: '打直球！顺着头像/朋友圈立刻找话题热聊', sub: '喜欢就要主动出击，错过多可惜呀！', score: 3, react: '🏹 直球丘比特本神' },
+        { title: '先发个可爱表情包打招呼，看对方回复节奏', sub: '大方自然，有来有往最舒服', score: 1, react: '😊 舒适区破冰高手' },
+        { title: '把对方近三年朋友圈翻个底朝天，迟迟不敢发第一句', sub: '已经脑补完聊天记录了，手指还悬在发送键上', score: -1, react: '🔍 暗中观察大师' },
+        { title: '默默等对方先开口，哪怕心里早就小鹿乱撞', sub: '主动发消息太考验心脏了，我先装高冷一下', score: -3, react: '🙈 傲娇被动心动派' }
+      ]},
+      { axis: 'SN', axisName: '💕 心动浪漫频道', weight: 1.07, emoji: '🎁', scene: 'LOVE 02 · 准备恋爱纪念日礼物', text: '在一起的第一个纪念日快到了，你最倾向于为 TA 准备哪种惊喜？', options: [
+        { title: 'TA 之前提过想要但舍不得买的实用大件', sub: '每天都能用上，比花里胡哨的仪式感实在多了', score: 3, react: '💎 务实宠溺天花板' },
+        { title: '订一家口碑爆棚的餐厅 + 贴心挑好的高质感单品', sub: '看得见摸得着的用心，绝不踩雷', score: 1, react: '🕯️ 靠谱仪式感管家' },
+        { title: '亲手写一封超长情书 + 藏满专属回忆彩蛋的盲盒', sub: '礼物的价值在于「全世界只有我们懂的浪漫」', score: -1, react: '✨ 浪漫氛围造梦师' },
+        { title: '策划一场脑洞大开的神秘主题约会，给 TA 拍微电影', sub: '要玩就玩一辈子忘不掉的独家记忆！', score: -3, react: '🎬 宿命感导演本导' }
+      ]},
+      { axis: 'TF', axisName: '💕 亲密关系处理器', weight: 1.07, emoji: '⛈️', scene: 'LOVE 03 · 恋人拌嘴冷战现场', text: '因为一件小事起了争执，对方红着眼圈说「我觉得你根本不在乎我的感受」——', options: [
+        { title: '先冷静复盘整件事的前因后果，证明自己没做错', sub: '把逻辑理清楚才能避免下次再为同一件事吵架啊', score: 3, react: '🧊 逻辑直球辩手' },
+        { title: '深吸一口气，先停火讲道理，再给靠谱解决方案', sub: '不想吵赢道理输了感情，解决问题最重要', score: 1, react: '🛠️ 冷静修复工程师' },
+        { title: '瞬间心软，先抱住哄好再说，对错根本不重要', sub: '看到 TA 难过我比谁都心疼，情绪第一！', score: -1, react: '🫶 满分哄人小天才' },
+        { title: '跟着委屈到眼眶发酸，极度害怕对方是不是不爱我了', sub: '立刻开启深夜情感拉扯与确认安全感模式', score: -3, react: '💧 高敏感柔情雷达' }
+      ]},
+      { axis: 'JP', axisName: '💕 约会推进节奏', weight: 1.07, emoji: '🎡', scene: 'LOVE 04 · 第一次正式约会', text: '终于和心动对象约好了周六见面，对方笑眯眯地说「都听你安排呀」——', options: [
+        { title: '提前三天踩点订位，连下雨备选方案都准备好了', sub: '绝不允许出现排队两小时或冷场尴尬的翻车事故', score: 3, react: '📋 约会行程总导演' },
+        { title: '定好主餐厅和大概路线，中间留出逛街发呆时间', sub: '稳中有松弛，让对方觉得既靠谱又轻松', score: 1, react: '🗺️ 优雅稳妥约会派' },
+        { title: '大致想好去哪个街区，剩下全靠当天感觉随缘探索', sub: '手牵手误入一家宝藏小店，才是最甜的剧情呀', score: -1, react: '🎲 浪漫随缘冒险家' },
+        { title: '见面那一刻才问：「走！今天想吃甜的还是辣的？」', sub: '跟喜欢的人在一起，哪怕漫无目的压马路也超甜！', score: -3, react: '🌬️ 自由浪漫漫游者' }
+      ]},
+      { axis: 'EI', axisName: '💕 恋爱主动电量', weight: 1.01, emoji: '🛋️', scene: 'LOVE 05 · 热恋后的理想周末', text: '谈恋爱进入稳定甜蜜期，你心目中充电效果最好的周末相处方式是？', options: [
+        { title: '约上双方好朋友一起露营/桌游/探网红新店！', sub: '把快乐分享给全世界，和 TA 一起社交双倍开心', score: 3, react: '🎉 甜蜜派对搭档' },
+        { title: '出门逛吃看电影，晚上回家聊聊今天遇到的趣事', sub: '既有热气腾腾的烟火气，也有二人甜蜜时刻', score: 1, react: '🍿 电影感日常伴侣' },
+        { title: '宅在家里各做各的事，偶尔抬头相视一笑蹭一下', sub: '不需要一直找话说，安静待在同一空间就超安心', score: -1, react: '🐱 静音黏人小猫' },
+        { title: '保留彼此独立的独处半天，晚上再腻在一起夜谈', sub: '再爱也要留一点呼吸感，灵魂独立才更迷人', score: -3, react: '🌌 独立灵魂伴侣' }
+      ]},
+      { axis: 'SN', axisName: '💕 心动浪漫频道', weight: 1.01, emoji: '🌙', scene: 'LOVE 06 · 深夜灵魂拷问', text: '睡前对象突然翻过身问你：「喂，你老实交代，当初到底喜欢我哪一点呀？」', options: [
+        { title: '细数真实小细节：「笑起来的酒窝、帮我拧瓶盖的样子」', sub: '爱是具体可见的瞬间，每一件小事我都记得清楚', score: 3, react: '📸 细节存档收藏家' },
+        { title: '「跟你相处特别踏实舒服，三观合得来，生活合拍」', sub: '真诚接地气，长久过日子最看重实实在在的舒服', score: 1, react: '🏡 踏实温暖长情派' },
+        { title: '「觉得我们灵魂频率一模一样，像认识了好几辈子！」', sub: '说不清具体哪一点，就是一种奇妙的默契感', score: -1, react: '🔮 默契电波感应器' },
+        { title: '顺势开启浪漫诗意告白，把 TA 夸到害羞钻被窝', sub: '「你就像突然闯进我宇宙的一颗发光小行星」', score: -3, react: '🪐 宇宙级浪漫诗人' }
+      ]},
+      { axis: 'TF', axisName: '💕 亲密关系处理器', weight: 1.01, emoji: '📲', scene: 'LOVE 07 · 暧昧期的「慢回消息」', text: '你发了一条超用心的消息，结果暧昧对象整整 6 个小时都没回，你的脑内活动是？', options: [
+        { title: '「估计在开会或者忙吧」，放下手机干自己的正事', sub: '成年人都有自己的节奏，不至于为几小时胡思乱想', score: 3, react: '😎 情绪稳定天花板' },
+        { title: '稍微有点在意，但理智告诉自己别急，等 TA 解释', sub: '观察一下后续态度再评估这段关系值不值得继续', score: 1, react: '⚖️ 清醒恋爱评估师' },
+        { title: '每隔 10 分钟看一次手机，开始反思自己是不是说错话', sub: '嘴上说没关系，心里已经演完三集苦情剧了', score: -1, react: '💭 敏感小气泡上线' },
+        { title: '直接 emo 到怀疑人生，甚至开始草拟体面退场小作文', sub: '爱意需要即时回应呀，冷落我我会悄悄缩回壳里', score: -3, react: '🐚 脆弱小贝壳预警' }
+      ]},
+      { axis: 'JP', axisName: '💕 约会推进节奏', weight: 1.01, emoji: '💍', scene: 'LOVE 08 · 对未来的期待', text: '谈恋爱时，你对「两个人的未来规划」抱着怎样的态度？', options: [
+        { title: '超看重明确承诺！希望一步步把共同未来落到实处', sub: '有清晰蓝图和确定感的关系，才让我敢全心投入', score: 3, react: '🏰 坚定长期主义者' },
+        { title: '大方向一致就好，每年一起完成几个小目标超有成就感', sub: '稳步升级打怪，把小日子过得越来越好', score: 1, react: '🌱 稳健成长型恋人' },
+        { title: '别把未来定太死啦，享受当下每天一起探索新鲜感！', sub: '只要此刻相爱，明天去哪流浪都很酷', score: -1, react: '🎈 当下主义甜心' },
+        { title: '随缘且自由，讨厌被条条框框的催促绑架感情', sub: '最好的关系是两阵并肩吹过的自由的风', score: -3, react: '🦋 自由灵魂恋爱派' }
+      ]}
+    ];
+
+    /* ============================================================
+       4. ALL 16 PERSONALITIES
+       ============================================================ */
+    const GROUPS = {
+      NT: { name: '紫人 · 分析家', color: '#7C3AED', soft: '#F3EEFF', accent: '#A78BFA' },
+      NF: { name: '绿人 · 外交家', color: '#059669', soft: '#ECFDF5', accent: '#34D399' },
+      SJ: { name: '蓝人 · 守护者', color: '#2563EB', soft: '#EFF6FF', accent: '#60A5FA' },
+      SP: { name: '黄人 · 探险家', color: '#D97706', soft: '#FFFBEB', accent: '#FBBF24' }
+    };
+
+    const TYPES = {
+      INTJ: { group: 'NT', archetype: '建筑师', persona: '高冷幕后战略家', sub: '「一切都在我的剧本推演之中」', tags: ['#人间清醒', '#效率控', '#拒绝无效社交', '#长期主义'], quote: '别人还在走一步看一步，你的大脑已经把未来三年的 Plan A/B/C 全部跑通了一遍。', desc: '你外表冷静克制，内心却藏着一座精密运转的未来实验室。你极其厌恶低效和表面客套，比起讨好全世界，你更在意把真正重要的事做到极致。表面看起来有点难接近，但一旦被你划进「自己人」名单，你会用最靠谱的行动把对方护得妥妥的。', darkSide: '开启绝对零度「人类清除计划」内心弹幕：所有人都在拖慢世界进度！嘴上沉默不语，眼里写满「别来烦我」，可能突然沉迷暴饮暴食或熬夜刷无脑爽剧来麻痹过度运转的大脑。', work: { title: '冷面幕后操盘手', desk: '双屏显示器 + 深烘冰美式 + 极简待办清单', trigger: '开两小时毫无结论的废话会 + 领导朝令夕改', tip: '把你的神级洞察翻译成老板听得懂的大白话，升职速度直接翻倍！' }, love: { title: '智性恋冰山军师', crush: '主动为你腾出宝贵时间、偷偷把你的未来写进 TA 的人生规划', redFlag: '情绪失控无理取闹 + 缺乏基本逻辑与边界感', tip: '展示你的独立思想与真诚，一旦通关 TA 的审核，你会得到最深沉专一的偏爱！' }, superpower: '自带上帝视角与系统拆解能力，越是混乱的局面越能冷静找出最优解。', weakness: '容易陷入「全世界怎么都这么慢」的暗自嫌弃，偶尔因为太直白让人误会你在生气。', recharge: '独处复盘、读一本硬核好书、制定一份完美的新阶段计划表。', lucky: '♟️ 黑白棋子 · 深烘美式', matches: ['ENFP', 'ENTP', 'INFJ'] },
+      INTP: { group: 'NT', archetype: '逻辑学家', persona: '宇宙级脑洞科学家', sub: '「先别管有没有用，这个原理超有趣！」', tags: ['#百科全书', '#佛系拖延', '#好奇心爆棚', '#精神游牧'], quote: '你的大脑像开了 200 个浏览器标签页，每一页都通往一个神奇的新世界。', desc: '你是天生的思想实验家，对一切「为什么」都充满无穷好奇。你不在乎世俗的条条框框，只服从真正经得起推敲的逻辑。日常看起来松弛甚至有点呆萌，但只要聊到你感兴趣的领域，瞬间切换成金句频出的顶级学者模式。', darkSide: '突然从理智机器变成超敏感小刺猬，开始怀疑「是不是大家其实都讨厌我」，同时开启究极摆烂模式：微信三天不回，在床上用哲学思考来合理化自己为什么还不洗澡。', work: { title: '野生技术/逻辑大牛', desk: '机械键盘 + 47 个未关闭浏览器标签页', trigger: '被迫写形式主义日报 + 毫无逻辑的硬性规定', tip: '找一个执行力强的 J 人搭子合作，你出神点子 TA 推落地，所向披靡！' }, love: { title: '呆萌反差系猫系恋人', crush: '突然话变多！疯狂给你分享冷知识、梗图和奇怪的脑洞', redFlag: '控制欲爆棚 + 查岗逼问 + 拒绝深度交流', tip: '给 TA 足够的自由呼吸空间，陪 TA 一起探索奇妙世界，TA 会像小猫一样默默贴贴！' }, superpower: '一秒看穿事物本质漏洞，总能提出让全场拍案叫绝的清奇新角度。', weakness: '脑内模拟完整个项目就觉得「我已经做完了」，然后把实际执行拖到 DDL 前夜。', recharge: '深夜逛科普视频、漫无目的地思考宇宙终极问题。', lucky: '🔭 魔方 · 冰镇气泡水', matches: ['ENTJ', 'ENFJ', 'INTJ'] },
+      ENTJ: { group: 'NT', archetype: '指挥官', persona: '天生大女主/大男主', sub: '「别问行不行，问就是现在开干！」', tags: ['#行动力天花板', '#目标感拉满', '#控场王者', '#卷王本王'], quote: '别人眼里的铜墙铁壁，在你眼里只是顺手推倒升级打怪的经验包。', desc: '你自带强大的气场与破局魄力，天生擅长整合资源、定目标、带节奏。面对难题你从不内耗，第一反应永远是「怎么干掉它」。虽然嘴上要求严格，但其实超有责任感，是大家遇到大事时最想抱住的终极靠山。', darkSide: '平时稳如泰山的暴君突然躲在无人的被窝里偷偷委屈：「为什么大家都不懂我这么拼是为了什么？」对外火力全开嘴毒十倍，对内陷入罕见的自我怀疑。', work: { title: '天生项目总指挥', desk: '日程甘特图 + 浓缩拿铁 + 随时待命会议本', trigger: '猪队友磨磨唧唧 + 没权还背锅的僵局', tip: '偶尔夸夸团队情绪价值，再强的将军也需要死心塌地的铁军！' }, love: { title: '霸总护短系直球恋人', crush: '直接开启帮你解决一切难题的「高效宠爱」模式，绝不玩暧昧拉扯', redFlag: '敷衍摆烂、缺乏上进心 + 遇事只会逃避装死', tip: '在外面给足面子、在私下温柔接住 TA 罕见的脆弱瞬间，直接拿捏死死的！' }, superpower: '惊人的决断力与统筹力，能把一盘散沙迅速拧成高效战斗小队。', weakness: '容易把休息日也排成 KPI 冲刺表，偶尔会忽略身边人只是想被安慰而不是要方案。', recharge: '完成一个极具挑战的目标、高强度运动、与势均力敌的高手过招。', lucky: '👑 质感钢笔 · 浓缩拿铁', matches: ['INTP', 'INFP', 'ENTP'] },
+      ENTP: { group: 'NT', archetype: '辩论家', persona: '脑洞大魔王 · 梗王', sub: '「听我说，我刚想到一个更离谱的点子！」', tags: ['#反套路大师', '#嘴强王者', '#三分钟热度', '#快乐造浪机'], quote: '规则是用来被你研究透之后，再优雅地玩出新花样的。', desc: '你思维敏捷得像装了涡轮增压，既爱拆台又爱整活，和你的聊天永远充满笑声与思维碰撞。你最怕无聊和一成不变，哪里有新鲜事、哪里有思维火花，哪里就有你闪闪发光的身影。看似爱抬杠，其实是在用独特方式表达对世界的无限热爱。', darkSide: '突然失去所有整活兴致，变成极度悲观的焦虑小老头：开始死磕某个微小细节、怀疑自己是不是身体出了毛病，甚至连别人发个句号都要过度解读半小时。', work: { title: '反套路破圈提案王', desk: '解压玩具 + 写满离谱脑洞的便利贴墙', trigger: '每天重复复制粘贴 + 领导说「按老规矩办」', tip: '把精力聚焦在 0 到 1 的创意爆破上，细节收尾记得设好闹钟！' }, love: { title: '逗你炸毛的欢喜冤家', crush: '越喜欢你越爱故意逗你、跟你斗嘴，其实眼神全程粘在你身上', redFlag: '枯燥无趣、一点玩笑开不起 + 道德绑架式恋爱', tip: '接得住 TA 的奇思妙想，偶尔反向吐槽赢过 TA，TA 瞬间眼里冒星星！' }, superpower: '绝佳的临场反应与创意发散力，总能在绝境里憋出奇招化险为夷。', weakness: '开启了 10 个超酷的新坑，但每一个都停留在「刚搭建好框架就去开第 11 个坑」。', recharge: '和有趣的人通宵头脑风暴、尝试一项从没玩过的新鲜体验。', lucky: '🃏 盲盒彩蛋 · 跳跳糖汽水', matches: ['INFJ', 'INTJ', 'ENFP'] },
+      INFJ: { group: 'NF', archetype: '提倡者', persona: '温柔洞察系先知', sub: '「我看透了一切，但我依然选择温柔待你」', tags: ['#灵魂捕手', '#门控关门大师', '#精神洁癖', '#深情派'], quote: '你是人群中最安静的观察者，却总能一眼看穿别人藏在笑容背后的小心事。', desc: '你拥有极为稀有的深邃洞察力与理想主义情怀，既理性又极致浪漫。你对人际关系非常挑剔——不是高冷，而是你只在乎真正能触及灵魂的深度连接。平时温和有礼，可一旦触及你的底线，你也能干脆利落地关上心门头也不回。', darkSide: '触发「INFJ 终极关门」+ 报复性放纵：对消耗自己的人瞬间冷漠如冰，随后拉上窗帘疯狂点外卖、通宵追剧，用物质感官轰炸来逃离过载的情绪世界。', work: { title: '办公室读心术军师', desk: '香薰护手霜 + 养生花茶 + 精致手账本', trigger: '充满尔虞我诈的内斗 + 做违背价值观的工作', tip: '工作只是谋生不是全部，学会课题分离，别把同事的焦虑背回家！' }, love: { title: '深情默契灵魂伴侣', crush: '把心里最隐秘的脆弱与想法告诉你，记住你所有不经意的小偏好', redFlag: '虚伪撒谎 + 敷衍敷衍还是敷衍（直接触发永久关门！）', tip: '绝对真诚是最强的必杀技！多问问「你今天心里累不累」，TA 会瞬间沦陷。' }, superpower: '超准的直觉洞察与深度共情力，三言两语就能说进别人的心坎里。', weakness: '吸收了太多别人的情绪垃圾导致电量归零，深夜容易独自开启哲学式精神内耗。', recharge: '雨天听歌写日记、一个人看展、和唯一懂你的挚友促膝长谈。', lucky: '🕯️ 香薰蜡烛 · 桂花乌龙茶', matches: ['ENTP', 'ENFP', 'INTJ'] },
+      INFP: { group: 'NF', archetype: '调停者', persona: '浪漫小蝴蝶 · 梦境居民', sub: '「世界吵吵闹闹，但我的内心花园永远盛开」', tags: ['#高敏感艺术家', '#细节控浪漫', '#间歇性社恐', '#内心戏影帝'], quote: '一片落叶、一句歌词、一次不经意的善意，都能在你心里酿成一整首诗。', desc: '你拥有一颗极其纯净、忠于自我的灵魂。你厌恶虚伪和功利，评判世界的唯一标尺是「它够不够真诚、够不够打动我」。表面文静乖巧，内心其实住着一个倔强的小骑士，会拼尽全力守护自己在乎的人与热爱的事物。', darkSide: '温柔小蝴蝶原地黑化成「毒舌暴躁小裁判」：开始疯狂批判一切虚伪与低效，对着待办清单焦虑到原地自闭，脑内循环播放过去五年的尴尬回忆。', work: { title: '工位氛围感灵魂写手', desk: '治愈系盲盒手办 + 降噪耳机 + 暖光小台灯', trigger: '被当众大声批评 + 充满冷冰冰狼性文化的职场', tip: '别把工作批评等同于否定你的人格，下班后的热爱才是你的能量永动机！' }, love: { title: '纯爱战神 · 浪漫造梦家', crush: '偷偷给你分享喜欢的歌、把随手拍的晚霞第一个发给你', redFlag: '冷暴力、粗鲁不耐烦 + 嘲笑 TA 的小浪漫', tip: '多给确定的偏爱和温柔细节，TA 会把你写进人生最甜的童话里！' }, superpower: '顶级的审美感知与文字/艺术共鸣力，能发现别人忽略的微小温柔。', weakness: '别人一句无心的话能在脑海里重播 800 遍，行动力常常被完美主义和纠结绊住。', recharge: '戴上耳机漫步、看治愈系动画/电影、撸猫撸狗发呆一整天。', lucky: '🦋 胶片相机 · 草莓热可可', matches: ['ENFJ', 'ENTJ', 'INFJ'] },
+      ENFJ: { group: 'NF', archetype: '主人公', persona: '人间小太阳 · 团魂担当', sub: '「别怕，你超棒的，我永远站你这边！」', tags: ['#夸夸群群主', '#社交暖场王', '#责任感爆棚', '#天生导师'], quote: '你就像自带柔光滤镜的小太阳，总能敏锐接住每个人的情绪并把大家照亮。', desc: '你热情、真诚、极具感染力，天生拥有凝聚人心的魔法。在群体里你总是默默照顾着最安静的那个人，真心希望身边的每个朋友都能闪闪发光。你不仅是极佳的倾听者，更能用行动力把温暖和正能量落到实处。', darkSide: '小太阳瞬间熄火进入「冷酷挑刺模式」：觉得自己付出那么多却没被珍视，开始默默分析每一个人的逻辑漏洞，独自一人憋着闷气，谁来哄都嘴硬说「我没事」。', work: { title: '团队灵魂粘合剂', desk: '分享装小零食抽屉 + 暖心备忘便利贴', trigger: '团队冷漠互踩 + 自己掏心掏肺却被当工具人', tip: '学会优雅说「不」，先照顾好自己的 KPI 再去拯救全世界！' }, love: { title: '满分情绪价值暖阳恋人', crush: '事事有回应、恨不得把全世界最好的都捧到你面前', redFlag: '理所当然索取 + 毫无回应的石头式冷漠', tip: '记得主动反过来照顾 TA 的情绪，告诉 TA「你在我面前不用一直当大人」！' }, superpower: '满级情绪价值输出与领导魅力，能激发他人连自己都没察觉的潜能。', weakness: '太习惯先照顾别人的感受，常常把自己的委屈咽进肚子里独自消化。', recharge: '组织一场温馨的朋友聚会、收到一句真挚的感谢、被同样温柔的人反过来照顾。', lucky: '🌻 向日葵 · 蜂蜜柚子茶', matches: ['INFP', 'ISFP', 'INTP'] },
+      ENFP: { group: 'NF', archetype: '竞选者', persona: '快乐修勾 · 灵感永动机', sub: '「哇这个超好玩！那个我也想试试！」', tags: ['#热情小狗', '#奇思妙想', '#社牛也会突然emo', '#治愈系'], quote: '你把每一天都过成了充满彩蛋的游乐园，连路过的小猫都想多蹭你两下。', desc: '你是人群中最闪耀的快乐制造机，永远对新奇的世界保持着炽热的好奇与善意。你的脑子里装满了天马行空的点子和真挚的情感，跟人聊五分钟就能变成好朋友。虽然夜深人静时也会突然冒出一点小敏感，但第二天太阳升起又是一条满血快乐修勾！', darkSide: '快乐修勾电量归零秒变「阴郁林黛玉」：原地失联、已读不回、疯狂反刍某件小事，觉得全世界都太吵太累，需要裹紧小被子独自 emo 完一整晚才能满血复活。', work: { title: '快乐氛围组首席提案官', desk: '多巴胺配色水杯 + 随时换装的电脑贴纸', trigger: '工位死气沉沉 + 每天写一万张枯燥 Excel 表', tip: '把大任务拆成 25 分钟番茄钟小游戏，你会惊讶于自己的爆发力！' }, love: { title: '摇尾巴直球快乐修勾', crush: '分享欲大爆发！一天发 99 条消息，连路边一只小狗都要拍给你看', redFlag: '冷漠泼冷水 + 限制自由 + 忽冷忽热搞推拉', tip: '热情接住 TA 的分享欲，在 TA 突然低落时给个稳稳的拥抱，TA 会超粘你！' }, superpower: '超强破冰能力与创意联想力，总能给沉闷的生活注入五彩斑斓的活力。', weakness: '同时对 5 个爱好上头、对细节琐事抓狂，偶尔因为太在乎别人看法而偷偷难过。', recharge: '说走就走的短途兜风、和同频好友大笑聊天、解锁一家超有氛围的新店。', lucky: '🎈 彩色贴纸 · 蜜桃气泡冰美式', matches: ['INTJ', 'INFJ', 'ENTP'] },
+      ISTJ: { group: 'SJ', archetype: '物流师', persona: '靠谱天花板 · 人间定海神针', sub: '「别慌，按步骤来，这件事交给我」', tags: ['#说到做到', '#细节控', '#稳重靠谱', '#隐形暖男/女'], quote: '世界或许浮躁喧嚣，但只要有你在，一切就有了最踏实的底气。', desc: '你是秩序与承诺的忠实守护者。你从不画大饼，也不喜欢花里胡哨的套路，习惯用实打实的行动证明一切。虽然不擅长把甜言蜜语挂在嘴边，但你会记住朋友随口提过的小事，默默把最稳妥的保障安排好。', darkSide: '稳重定海神针突然开启「灾难片编剧模式」：脑海里疯狂推演最坏的 100 种可能，越想越焦虑，嘴上碎碎念「早就说了不该这样搞」。', work: { title: '公司隐形定海神针', desk: '分类严苛的文件夹 + 静音人体工学键鼠', trigger: '同事不按流程瞎搞 + 临时半夜改需求', tip: '别只埋头苦干，记得定期把你的隐形功劳写成亮眼周报展示出来！' }, love: { title: '闷声干大事的靠谱担当', crush: '嘴上不说爱，但悄悄帮你修好电脑、记住你所有习惯和忌口', redFlag: '满嘴跑火车不守信用 + 毫无边界感的作精行为', tip: '守约、真诚、肯定 TA 的默默付出，你会收获一份稳如泰山的铁血安全感！' }, superpower: '超强的执行力、记忆力与抗压能力，经你手的事永远让人 100% 放心。', weakness: '遇到毫无逻辑的突发变动会血压飙升，容易对自己要求过高忘了放松。', recharge: '把房间整理得一尘不染、按部就班完成清单打勾、享受安静有序的独处时光。', lucky: '⌚ 机械手表 · 原味清茶', matches: ['ESFP', 'ESTP', 'ISFJ'] },
+      ISFJ: { group: 'SJ', archetype: '守卫者', persona: '温柔治愈系小棉袄', sub: '「天冷记得加衣，我包里刚好带了纸巾和糖」', tags: ['#细节满分的爱', '#贴心管家', '#温和坚定', '#靠谱搭子'], quote: '你的温柔从不大声喧哗，却藏在每一处恰到好处的体贴与惦记里。', desc: '你是生活中最令人安心的治愈系存在，记性极好，总能精准记住身边人的喜好、忌口和纪念日。你低调、踏实、充满耐心，看似柔软好说话，其实内心有着极强的韧性，为了守护珍视的人可以爆发出惊人的力量。', darkSide: '老好人忍耐值突破阈值后「核爆级沉默」：表面微笑说没关系，心里已经把所有委屈按时间线列成账本，突然开始担心未来一切失控，陷入极度悲观。', work: { title: '办公室百宝箱守护者', desk: '常备创可贴/润喉糖/小毛毯 + 整齐记事本', trigger: '善意被当理所当然 + 有人把杂活全推给自己', tip: '温柔要有锋芒！遇到不合理甩锅，微笑回复「我手头排期已满哦」。' }, love: { title: '润物细无声的顶级暖心伴侣', crush: '天冷提醒加衣、记住你说过的每件小事，把偏爱揉进一日三餐里', redFlag: '粗心大意忽视付出 + 动不动冷嘲热讽', tip: '把感激和爱意大声说出来，偶尔主动给 TA 制造点小浪漫，TA 会开心一整月！' }, superpower: '润物细无声的照顾能力与超强观察力，能把平凡日常打理得暖意融融。', weakness: '不太好意思拒绝别人的请求，容易揽下太多不属于自己的责任而默默累坏。', recharge: '亲手做一顿热腾腾的美食、窝在柔软的被窝里看老剧、和家人密友安心相处。', lucky: '🧸 针织毛毯 · 热牛奶红茶', matches: ['ESFP', 'ESTP', 'ISTJ'] },
+      ESTJ: { group: 'SJ', archetype: '总经理', persona: '高效秩序大管家', sub: '「废话少说，3 分钟内把方案定下来！」', tags: ['#效率王者', '#组织担当', '#正义感爆棚', '#雷厉风行'], quote: '有你在的局从不会流产，有你带的队从不会跑偏。', desc: '你正直、干练、行动力爆表，是现实世界里绝对的实干派领袖。你非常看重公平、规则与结果，最看不惯磨磨唧唧和推卸责任。嘴上可能像严格班主任一样刀子嘴，但其实心肠超热，朋友遇到麻烦你永远第一个撸起袖子冲在前面。', darkSide: '铁血管家电量见底后会变得异常脆弱敏感：一边强撑着嘴硬指挥全场，一边心里偷偷难过「我每天这么辛苦，好像也没人在乎我累不累」。', work: { title: '铁腕效率推进机', desk: '桌面日历牌 + 荧光笔标注重点的进度表', trigger: '光说不练的画饼怪 + 毫无责任心的摆烂王', tip: '试着把部分细节放权给信任的人，你会更轻松也能站上更高格局！' }, love: { title: '超有担当的行动派护花使者', crush: '直接把约会安排得明明白白，把你的麻烦事全部顺手打包解决', redFlag: '拖拉爽约、不负责任 + 阴阳怪气不直说', tip: '有话直说、多夸赞 TA 的靠谱担当，软萌撒娇对 TA 往往有奇效！' }, superpower: '极致的落地执行与团队组织力，能迅速把混乱变成井然有序的高产现场。', weakness: '偶尔控制欲上线会觉得「还是我自己来最快」，需要多给自己留一点允许犯错的松弛感。', recharge: '把积压的待办一次性清空、酣畅淋漓的运动、和靠谱老友吃一顿硬菜。', lucky: '🗂️ 效率手账本 · 冰美式', matches: ['ISFP', 'ISTP', 'ENTJ'] },
+      ESFJ: { group: 'SJ', archetype: '执政官', persona: '贴心聚会主理人', sub: '「大家都吃饱了吗？来来来我给你们拍合照！」', tags: ['#气氛担当', '#人脉小雷达', '#暖心大家长', '#仪式感拉满'], quote: '只要你在场，冷场是不可能冷场的，每个人的杯子里永远都是满的。', desc: '你是热忱、大方又极富生活气息的社交核心。你真心喜欢看到大家开开心心在一起的样子，对节日、生日和聚会充满满满的仪式感。你很懂得人情世故却不世故，始终保留着一份热腾腾的赤诚与仗义。', darkSide: '从贴心小天使切到「冷漠算账模式」：过度操心累到崩溃后，突然对谁都提不起兴致，脑子里反复复盘自己是不是哪里做得不够完美，极度需要一个大大的拥抱。', work: { title: '全公司人脉小雷达', desk: '拼单奶茶主力 + 部门生日贺卡发起人', trigger: '冷漠互不理睬的氛围 + 付出没得到一句谢谢', tip: '你的跨部门协调力是顶级稀缺天赋，大胆去争核心协调与管理位！' }, love: { title: '仪式感满分的甜蜜小管家', crush: '热情把你介绍给最好的朋友们，每个节日都藏着精心准备的惊喜', redFlag: '忘记重要纪念日 + 冷暴力失联不回消息', tip: '事事有回应、大方秀恩爱并珍惜 TA 的用心，TA 会把你宠成全世界最幸福的人！' }, superpower: '顶级的氛围营造力与人际润滑能力，是团队和朋友圈不可或缺的粘合剂。', weakness: '非常在意他人的评价和情绪变化，别人稍微冷淡一点就会忍不住多想是不是自己没做好。', recharge: '和好朋友逛街下午茶、策划一场热闹的聚会、收到身边人的热情回应。', lucky: '🎀 拍立得 · 焦糖玛奇朵', matches: ['ISFP', 'ISTP', 'ISFJ'] },
+      ISTP: { group: 'SP', archetype: '鉴赏家', persona: '酷盖动手大师 · 淡人天花板', sub: '「嗯，行，可以，修好了」', tags: ['#冷面笑匠', '#淡人鼻祖', '#动手鬼才', '#反内耗体质'], quote: '情绪稳定得像一块经过抛光的曜石，你只对真正酷的事情感兴趣。', desc: '你是天生的极客与行动观察家，崇尚自由、独立和极简主义。你不爱听长篇大论，却能凭借超强的手感与冷静逻辑迅速搞定各种实际难题。平时惜字如金显得很酷，熟了之后才发现你其实是个冷幽默段子手。', darkSide: '平时淡定如佛的酷盖一旦过载，会突然对人际关系异常敏感，甚至因为一件极小的事瞬间情绪上头，随后立刻拉黑世界、关机失踪 48 小时自我修复。', work: { title: '沉默救火极客大佬', desk: '全套数码外设 + 降噪耳机（勿扰结界）', trigger: '事无巨细的微观管理 + 强制表演式团建', tip: '凭硬核实力吃饭最适合你，关键时刻稳稳出手救场就能封神！' }, love: { title: '外冷内热酷盖反差恋人', crush: '话不多但行动超快！带你去兜风、默默帮你搞定所有琐碎麻烦', redFlag: '24 小时夺命连环查岗 + 强迫写小作文表忠心', tip: '别逼 TA 说肉麻情话，多一起玩点酷炫体验，TA 会在松弛中越爱越深！' }, superpower: '临危不乱的危机处理力与超强动手天赋，越紧急越冷静。', weakness: '对繁琐的情感表白和长期承诺容易本能后退，常常让人猜不透你到底在想啥。', recharge: '独自研究数码/手工/骑行/游戏、远离人群享受绝对自由的个人空间。', lucky: '🎧 降噪耳机 · 冰可乐', matches: ['ESFJ', 'ESTJ', 'ENFJ'] },
+      ISFP: { group: 'SP', archetype: '探险家', persona: '松弛感美学艺术家', sub: '「别催啦，今天的晚霞这么美，先拍一张再说」', tags: ['#氛围感制造机', '#佛系酷小孩', '#审美在线', '#活在当下'], quote: '你不需要刻意凹造型，你随性而活的样子本身就是一幅高饱和度的艺术画。', desc: '你温柔、细腻、自带天然的松弛感与高级审美。你讨厌被贴标签、被催促、被控制，只想按照自己的节奏去感受风、阳光、音乐和美食。表面随和佛系，其实骨子里超有主见，对自己认定的热爱绝不妥协。', darkSide: '佛系小画家瞬间变身「暴躁监工」：对周围一切无能和低效率感到窒息，开始用超严苛的标准批判自己和世界，只想立刻买张单程票逃离地球。', work: { title: '工位颜值与审美担当', desk: '小绿植 + 复古桌面摆件 + 歌单永不断电', trigger: '被疯狂夺命连环催 + 甲方审美品味灾难', tip: '把你的高审美变成核心作品集，独立自由的创作型赛道最养你！' }, love: { title: '温柔松弛感氛围系恋人', crush: '记住你喜欢的颜色和音乐，偷偷给你拍下超级好看的抓拍照', redFlag: '强势说教指手画脚 + 缺乏同理心的粗暴沟通', tip: '陪 TA 一起慢慢感受生活里的微小美好，尊重 TA 的节奏，甜度拉满！' }, superpower: '敏锐的色彩、音乐与美学直觉，总能把平淡日常过出电影质感。', weakness: '极度害怕冲突和硬碰硬，受了委屈常常选择默默躲起来自我消化。', recharge: '逛小众艺术市集、听着歌漫无目的地散步、宅家做手工/画画/拍照。', lucky: '🎨 复古耳机 · 抹茶拿铁', matches: ['ENFJ', 'ESFJ', 'ESTJ'] },
+      ESTP: { group: 'SP', archetype: '企业家', persona: '爽感行动派 · 玩咖大佬', sub: '「想那么多干嘛，先冲了再说！」', tags: ['#胆大心细', '#社交达人', '#刺激爱好者', '#破局高手'], quote: '别人还在研究说明书，你已经把油门踩到底并且帅气漂移过弯了。', desc: '你精力充沛、幽默机智，是活在聚光灯下的天生玩家。你对现实世界的风向与机会有着野兽般的敏锐直觉，敢想敢干、拿得起放得下。和你在一起永远不会无聊，你总能把平淡的周末变成一场肾上腺素飙升的大冒险。', darkSide: '一向大大咧咧的猛将突然陷入「阴谋论与过度焦虑」：总觉得未来有大危机在等着自己，失去平时洒脱的冲劲，开始疯狂胡思乱想又不知道怎么倾诉。', work: { title: '谈判桌王牌破局手', desk: '常年空置（因为一直在外面跑业务/谈合作）', trigger: '枯燥无聊的文书审批 + 死气沉沉的大锅饭', tip: '去有高提成、高挑战、强反馈的前线战场，你天生就是拿大结果的料！' }, love: { title: '心跳加速的冒险系直球恋人', crush: '超大方超爽快！说走就走带你吃喝玩乐，把约会变成高能大片', redFlag: '扭扭捏捏爱冷战 + 沉闷压抑的苦情戏码', tip: '保持自信有趣和一点点神秘感，和 TA 一起玩遍世界，永远处于热恋期！' }, superpower: '极强的临场应变、谈判魄力与行动力，擅长在瞬息万变中抓住机会。', weakness: '对漫长枯燥的重复工作零耐心，偶尔冲动上头先斩后奏。', recharge: '户外极限运动、逛夜市探新店、来一场酣畅淋漓的竞技游戏或聚会。', lucky: '🕶️ 潮流墨镜 · 冰爽柠檬茶', matches: ['ISFJ', 'ISTJ', 'ESFP'] },
+      ESFP: { group: 'SP', archetype: '表演者', persona: '人间多巴胺 · 聚光灯本灯', sub: '「开心是一天，不开心也是一天，不如现在就嗨起来！」', tags: ['#多巴胺穿搭', '#氛围制造王', '#真诚热辣', '#即时享乐派'], quote: '你走过的地方连空气都变成橘子汽水味，快乐是你送给世界最棒的礼物。', desc: '你明媚、鲜活、毫无包袱，是天生的生活鉴赏家与快乐源泉。你擅长用五感尽情拥抱当下的每一份美好——好吃的店、好听的歌、好看的穿搭、好玩的朋友，都是你的快乐密码。你不喜欢复杂心机，喜欢就大声说，热爱就尽情奔赴！', darkSide: '多巴胺发电机突然断电变成「绝望小哭包」：深夜看着天花板觉得人生毫无意义，对一切娱乐提不起兴趣，急需好朋友带一顿热乎乎的火锅把自己从黑洞里捞出来。', work: { title: '职场多巴胺开心果', desk: '网红零食角 + 补光镜 + 今日份绝美穿搭', trigger: '对着冷冰冰的代码表格坐一整天没人聊天', tip: '内容出镜、活动策划、公关直播都是你的天然舞台，发光就对了！' }, love: { title: '明媚热辣的甜宠开心果', crush: '眼里藏不住爱意，牵手贴贴夸夸一条龙，让你每天像泡在蜜罐里', redFlag: '死气沉沉扫兴怪 + 阴阳怪气泼冷水', tip: '热烈回应 TA 的爱意、陪 TA 拍照打卡吃大餐，你们就是最闪耀的神仙眷侣！' }, superpower: '无与伦比的感染力与审美表现力，能瞬间把任何冷清的场面变成嘉年华。', weakness: '一想到枯燥的长远规划就犯困，花钱买快乐时偶尔会忘记看月底账单。', recharge: '和朋友逛吃拍照、看演唱会/Livehouse、换一身超亮眼的新穿搭出门。', lucky: '🪩 闪耀耳饰 · 杨枝甘露', matches: ['ISTJ', 'ISFJ', 'ESTP'] }
+    };
+
+    const ENERGY_CARDS = [
+      { grade: 'SSR · 灵感爆棚卡', title: '今天大脑清晰度 100%，大胆推进你在犹豫的那件小事！', msg: '比起反复纠结完美方案，先迈出第一步往往会收获意料之外的正向反馈。', do: '喝一杯没试过的新饮品、主动夸奖身边一个人', dont: '深夜刷手机内耗、委屈自己迎合别人', ally: '🤝 今日最佳同频搭子：ENFP / ENTJ' },
+      { grade: 'SR · 松弛回血卡', title: '允许一切慢慢来，今天最该完成的 KPI 是让自己舒服！', msg: '把节奏握在自己手里，不跟没逻辑的事硬扛，留半小时给喜欢的音乐和晚风。', do: '准点下班散步、整理桌面或手机相册', dont: '给自己立过高的焦虑目标', ally: '🤝 今日最佳同频搭子：ISFJ / ISTP' },
+      { grade: 'SSR · 社交互动卡', title: '你的真诚自带吸引力，今天非常适合聊天、约饭或发动态！', msg: '把脑子里有趣的小想法分享出去，很容易碰撞出让人开心一整天的火花。', do: '给好久没联系的朋友发个表情包、穿亮色单品', dont: '把真心话藏着掖着、过度脑补别人想法', ally: '🤝 今日最佳同频搭子：ENFJ / INFJ' },
+      { grade: 'SR · 创意变现卡', title: '随口冒出的奇思妙想，记得第一时间写进备忘录！', msg: '你的独特视角正是别人模仿不来的核心闪光点，今天很适合做一次轻创作。', do: '记下 3 个新点子、解决一件拖延已久的小事', dont: '还没开始就先自我否定', ally: '🤝 今日最佳同频搭子：INTJ / ENTP' },
+      { grade: 'SR · 电量快充卡', title: '批准你今天合法摸鱼、专心宠爱自己的情绪！', msg: '前阵子辛苦啦，吃顿热乎美食、睡个安稳觉，把灵魂充到满格明天再发光。', do: '点一份最爱的小甜品、戴耳机听治愈歌单', dont: '硬撑着参加消耗电量的无效局', ally: '🤝 今日最佳同频搭子：INFP / ESFP' }
+    ];
+
+    /* ============================================================
+       5. MASCOT, RADAR & CP ENGINE
+       ============================================================ */
+    function getMascotSVG(code) {
+      const t = TYPES[code], g = GROUPS[t.group];
+      const accessories = {
+        INTJ: `<path d="M26 30 L34 18 L44 26 L50 14 L56 26 L66 18 L74 30 Z" fill="#1C1917"/>`,
+        INTP: `<circle cx="38" cy="48" r="10" fill="none" stroke="#1C1917" stroke-width="3"/><circle cx="62" cy="48" r="10" fill="none" stroke="#1C1917" stroke-width="3"/><line x1="48" y1="48" x2="52" y2="48" stroke="#1C1917" stroke-width="3"/>`,
+        ENTJ: `<polygon points="50,12 60,28 40,28" fill="#FACC15" stroke="#1C1917" stroke-width="2.5"/><path d="M36 42 L45 45 M64 42 L55 45" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>`,
+        ENTP: `<path d="M74 22 L82 14 M78 28 L88 26 M68 18 L70 9" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><path d="M40 62 Q52 70 63 59" fill="none" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>`,
+        INFJ: `<path d="M50 12 L53 21 L62 24 L53 27 L50 36 L47 27 L38 24 L47 21 Z" fill="#FDE047" stroke="#1C1917" stroke-width="2"/>`,
+        INFP: `<path d="M20 28 C12 16, 28 10, 32 24 C22 24, 18 34, 24 36 Z" fill="#F472B6" stroke="#1C1917" stroke-width="2"/><path d="M80 28 C88 16, 72 10, 68 24 C78 24, 82 34, 76 36 Z" fill="#F472B6" stroke="#1C1917" stroke-width="2"/>`,
+        ENFJ: `<circle cx="50" cy="18" r="7" fill="#FACC15" stroke="#1C1917" stroke-width="2.5"/><path d="M35 18 L39 18 M61 18 L65 18 M50 5 L50 8" stroke="#1C1917" stroke-width="2.5" stroke-linecap="round"/>`,
+        ENFP: `<path d="M26 30 Q20 12 34 22" fill="${g.accent}" stroke="#1C1917" stroke-width="2.5"/><path d="M74 30 Q80 12 66 22" fill="${g.accent}" stroke="#1C1917" stroke-width="2.5"/>`,
+        ISTJ: `<rect x="30" y="18" width="40" height="10" rx="4" fill="#1C1917"/><rect x="44" y="69" width="12" height="10" rx="2" fill="#EF4444" stroke="#1C1917" stroke-width="2"/>`,
+        ISFJ: `<path d="M50 18 C46 11, 36 14, 39 22 C42 27, 50 31, 50 31 C50 31, 58 27, 61 22 C64 14, 54 11, 50 18 Z" fill="#FB7185" stroke="#1C1917" stroke-width="2"/>`,
+        ESTJ: `<rect x="26" y="20" width="48" height="9" rx="3" fill="#1E3A8A" stroke="#1C1917" stroke-width="2.5"/><rect x="34" y="13" width="32" height="9" rx="3" fill="#2563EB" stroke="#1C1917" stroke-width="2.5"/>`,
+        ESFJ: `<circle cx="24" cy="24" r="7" fill="#F472B6" stroke="#1C1917" stroke-width="2"/><circle cx="76" cy="24" r="7" fill="#F472B6" stroke="#1C1917" stroke-width="2"/>`,
+        ISTP: `<path d="M24 44 C24 22, 76 22, 76 44" fill="none" stroke="#1C1917" stroke-width="4"/><rect x="17" y="40" width="9" height="18" rx="4" fill="#1C1917"/><rect x="74" y="40" width="9" height="18" rx="4" fill="#1C1917"/>`,
+        ISFP: `<ellipse cx="50" cy="24" rx="24" ry="9" fill="#EC4899" stroke="#1C1917" stroke-width="2.5"/><circle cx="50" cy="15" r="3" fill="#1C1917"/>`,
+        ESTP: `<rect x="27" y="41" width="21" height="13" rx="4" fill="#1C1917"/><rect x="52" y="41" width="21" height="13" rx="4" fill="#1C1917"/><line x1="48" y1="46" x2="52" y2="46" stroke="#1C1917" stroke-width="3"/>`,
+        ESFP: `<polygon points="24,14 27,21 34,21 28,25 30,32 24,28 18,32 20,25 14,21 21,21" fill="#FACC15" stroke="#1C1917" stroke-width="1.8"/><polygon points="78,16 80,21 86,21 81,25 83,30 78,27 73,30 75,25 70,21 76,21" fill="#F472B6" stroke="#1C1917" stroke-width="1.8"/>`
+      };
+      const isShades = code === 'ESTP', isSmirk = code === 'ENTP';
+      const eyes = isShades ? '' : `<circle cx="38" cy="48" r="4.2" fill="#1C1917"/><circle cx="62" cy="48" r="4.2" fill="#1C1917"/><circle cx="39.5" cy="46.5" r="1.4" fill="#FFFFFF"/><circle cx="63.5" cy="46.5" r="1.4" fill="#FFFFFF"/>`;
+      const mouth = isSmirk ? '' : (code.startsWith('E') ? `<path d="M41 59 Q50 69 59 59" fill="none" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>` : `<path d="M44 61 Q50 65 56 61" fill="none" stroke="#1C1917" stroke-width="2.8" stroke-linecap="round"/>`);
+      return `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="28" width="60" height="54" rx="26" fill="${g.soft}" stroke="#1C1917" stroke-width="3"/><circle cx="30" cy="56" r="5" fill="#FDA4AF" opacity="0.55"/><circle cx="70" cy="56" r="5" fill="#FDA4AF" opacity="0.55"/>${eyes}${mouth}${accessories[code] || ''}</svg>`;
+    }
+
+    function drawMascotOnCanvas(ctx, code, x, y, size) {
+      const t = TYPES[code], g = GROUPS[t.group], s = size / 100;
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      drawRoundRect(ctx, 20, 28, 60, 54, 26); ctx.fillStyle = g.soft; ctx.fill(); ctx.lineWidth = 3.2; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+      ctx.fillStyle = 'rgba(253, 164, 175, 0.6)';
+      ctx.beginPath(); ctx.arc(30, 56, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(70, 56, 5, 0, Math.PI * 2); ctx.fill();
+      if (code === 'ESTP') {
+        drawRoundRect(ctx, 27, 41, 21, 13, 4); ctx.fillStyle = '#1C1917'; ctx.fill();
+        drawRoundRect(ctx, 52, 41, 21, 13, 4); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(48, 46); ctx.lineTo(52, 46); ctx.lineWidth = 3; ctx.stroke();
+      } else {
+        ctx.fillStyle = '#1C1917';
+        ctx.beginPath(); ctx.arc(38, 48, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(62, 48, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(39.5, 46.5, 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(63.5, 46.5, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath();
+      if (code === 'ENTP') { ctx.moveTo(40, 62); ctx.quadraticCurveTo(52, 70, 63, 59); }
+      else if (code.startsWith('E')) { ctx.moveTo(41, 59); ctx.quadraticCurveTo(50, 69, 59, 59); }
+      else { ctx.moveTo(44, 61); ctx.quadraticCurveTo(50, 65, 56, 61); }
+      ctx.stroke();
+
+      ctx.fillStyle = g.color;
+      if (t.group === 'NT') {
+        ctx.beginPath(); ctx.moveTo(30, 28); ctx.lineTo(36, 16); ctx.lineTo(44, 24);
+        ctx.lineTo(50, 12); ctx.lineTo(56, 24); ctx.lineTo(64, 16); ctx.lineTo(70, 28);
+        ctx.closePath(); ctx.fill(); ctx.lineWidth = 2.4; ctx.stroke();
+      } else if (t.group === 'NF') {
+        ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(50, 17, 7, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2.4; ctx.stroke();
+      } else if (t.group === 'SJ') {
+        drawRoundRect(ctx, 29, 17, 42, 11, 5); ctx.fill(); ctx.lineWidth = 2.4; ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.ellipse(50, 23, 23, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 2.4; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function buildRadarSVG(breakdown, color) {
+      const map = {}; breakdown.forEach(b => { map[b.key] = b.leftPct; });
+      const e = map.EI, s = map.SN, n = 100 - s, t = map.TF, f = 100 - t, j = map.JP, p = 100 - j;
+      const stats = [
+        { label: '社交电量', val: Math.max(25, Math.min(98, Math.round(e * 0.85 + 15))) },
+        { label: '脑洞浓度', val: Math.max(25, Math.min(98, Math.round(n * 0.8 + p * 0.25))) },
+        { label: '人间清醒', val: Math.max(25, Math.min(98, Math.round(t * 0.78 + s * 0.22))) },
+        { label: '秩序掌控', val: Math.max(25, Math.min(98, Math.round(j * 0.82 + s * 0.18))) },
+        { label: '共情雷达', val: Math.max(25, Math.min(98, Math.round(f * 0.82 + n * 0.18))) },
+        { label: '行动冲劲', val: Math.max(25, Math.min(98, Math.round(e * 0.45 + j * 0.3 + p * 0.25 + 10))) }
+      ];
+      const cx = 115, cy = 105, R = 64;
+      const toPt = (idx, ratio) => { const ang = (Math.PI * 2 * idx) / 6 - Math.PI / 2; return [cx + Math.cos(ang) * R * ratio, cy + Math.sin(ang) * R * ratio]; };
+      const gridRings = [0.33, 0.66, 1].map(r => `<polygon points="${Array.from({ length: 6 }, (_, i) => toPt(i, r).join(',')).join(' ')}" fill="none" stroke="#D6D0C6" stroke-width="1.2"/>`).join('');
+      const spokes = Array.from({ length: 6 }, (_, i) => { const [x, y] = toPt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D6D0C6" stroke-width="1.2"/>`; }).join('');
+      const polyPts = stats.map((st, i) => toPt(i, st.val / 100).join(',')).join(' ');
+      const dots = stats.map((st, i) => { const [x, y] = toPt(i, st.val / 100); return `<circle cx="${x}" cy="${y}" r="3.5" fill="${color}" stroke="#1C1917" stroke-width="1.5"/>`; }).join('');
+      const labels = stats.map((st, i) => { const [x, y] = toPt(i, 1.32); return `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1C1917">${st.label}</text>`; }).join('');
+      return `<svg viewBox="0 0 230 210" width="100%" style="max-width:230px;display:block;margin:0 auto;">${gridRings}${spokes}<polygon points="${polyPts}" fill="${color}" fill-opacity="0.26" stroke="${color}" stroke-width="2.5"/>${dots}${labels}</svg>`;
+    }
+
+    function computeCPMatch(codeA, codeB, nameA, nameB) {
+      const a = TYPES[codeA], b = TYPES[codeB];
+      const isGolden = a.matches.includes(codeB) || b.matches.includes(codeA);
+      const sameCode = codeA === codeB, sameGroup = a.group === b.group;
+      let sameCount = 0; for (let i = 0; i < 4; i++) if (codeA[i] === codeB[i]) sameCount++;
+      let score = 78, rank = '默契成长系搭档', tagline = '「各有锋芒，刚好拼出更完整的世界」', chemistry = '', sweet = '', clash = '', tip = '';
+      if (isGolden) {
+        score = 94 + ((codeA.charCodeAt(0) + codeB.charCodeAt(3)) % 6);
+        rank = '天选宿命灵魂 CP'; tagline = '「别人要磨合三年，你们看一眼就对上了电波！」';
+        chemistry = `${codeA}（${a.persona}）遇上 ${codeB}（${b.persona}），是 MBTI 宇宙里公认的高能神仙组合！一方的优势正好温柔托住另一方的盲区，既有聊不完的精神火花，又能彼此成就、共同进化。`;
+        sweet = '经常异口同声说出同一句吐槽，一个眼神就能接住对方抛出来的梗，待在一起电量不降反升！';
+        clash = '太懂彼此反而容易在「谁先低头」或「生活节奏快慢」上暗暗较劲。';
+        tip = '珍惜这份罕见的同频！偶尔给对方留一点独立空间，把心里的欣赏直接大声夸出来。';
+      } else if (sameCode) {
+        score = 88 + (codeA.charCodeAt(1) % 5);
+        rank = '镜像双生灵魂伴侣'; tagline = '「世上另一个我！照镜子都没你懂我」';
+        chemistry = `两个 ${codeA} 凑在一起，简直是「人类复制粘贴现场」！你们连点外卖的纠结方式、逃避社交的借口、甚至深夜 emo 的时间点都一模一样，相处零沟通成本。`;
+        sweet = '完全不用解释「为什么我突然不想说话」，默契到连对方下一秒想翻白眼都能提前预判。';
+        clash = '共同的短板也会双倍放大——比如一起拖延到 DDL 前夜，或者一起陷入沉默冷战。';
+        tip = '轮流当一次「理性大人」或「破冰先锋」，别让相同的倔强把两个人都困在原地。';
+      } else if (sameCount === 0) {
+        score = 82 + ((codeA.charCodeAt(0) + codeB.charCodeAt(1)) % 7);
+        rank = '极致反差·相爱相杀组'; tagline = '「嘴上互相嫌弃，心里觉得对方酷毙了」';
+        chemistry = `四个字母全部相反！${codeA} 和 ${codeB} 就像冰美式配热可可，初见时可能觉得对方简直是外星物种，但越相处越容易被对方身上自己完全没有的特质深深吸引。`;
+        sweet = '带你解锁完全没体验过的新世界！每次一起出行或合作，都能撞出意想不到的惊喜剧本。';
+        clash = '在「先计划还是先冲」「先讲道理还是先哄人」上最容易鸡同鸭讲，需要翻译器。';
+        tip = '记住：TA 不是故意跟你唱反调，只是大脑操作系统不同！把「你怎么这样」换成「原来还可以这样」。';
+      } else if (sameGroup) {
+        score = 89 + ((codeA.charCodeAt(2) + codeB.charCodeAt(3)) % 6);
+        rank = '同频宇宙核心盟友'; tagline = '「同一颗星球的原住民，聊天根本停不下来」';
+        chemistry = `同属「${GROUPS[a.group].name}」阵营，你们共享底层的世界观与价值排序！不管是一起搞事业、追星、旅行还是深夜卧谈，都能迅速建立超强的信任与归属感。`;
+        sweet = '价值观高度一致，很少在原则大事上产生分歧，是彼此最铁的精神后盾。';
+        clash = '在一些细节习惯（比如准点率或表达方式）上会有小摩擦，但通常一顿美食就能化解。';
+        tip = '多一起开启共同的新鲜挑战，你们是最容易把「一起玩」变成「一起成大事」的组合！';
+      } else {
+        score = 76 + ((codeA.charCodeAt(0) + codeB.charCodeAt(2) + sameCount * 7) % 13);
+        rank = '互补磨合·宝藏搭子'; tagline = '「一半相似一半新鲜，越处越上头的慢热组合」';
+        chemistry = `${codeA} 的${codeA[2]==='T'?'清醒逻辑':'细腻温度'}遇上 ${codeB} 的${codeB[1]==='N'?'天马行空':'稳妥务实'}，形成一种很奇妙的动态平衡。前期需要一点点耐心读懂对方的信号，一旦磨合到位就会极其稳固！`;
+        sweet = '对方总能在你卡壳的时候提供完全不同的解题思路，互补感让人特别安心。';
+        clash = '表达关心的方式不一样——一方用行动解决，另一方可能更想听一句温柔的话。';
+        tip = '把需求直接说出口，不要让对方猜谜语，你们的默契值会瞬间飙升 20%！';
+      }
+      return { codeA, codeB, nameA: (nameA || '').trim() || codeA, nameB: (nameB || '').trim() || codeB, score, rank, tagline, chemistry, sweet, clash, tip };
+    }
+
+    /* ============================================================
+       6. APP STATE, VIP UNLOCK & NAVIGATION
+       ============================================================ */
+    const VIP_KEY = 'kc_mbti_vip_unlocked_code_v1';
+    const HISTORY_KEY = 'kc_mbti_buyer_history_v1';
+
+    const state = {
+      isVIP: false,
+      vipCode: '',
+      mode: 'full',
+      activeQuestions: DAILY_QUESTIONS,
+      nickname: '',
+      currentIdx: 0,
+      answers: [],
+      lastResult: null,
+      isDarkSide: false,
+      specialTab: 'work',
+      posterStyle: 'long',
+      posterMode: 'single',
+      lastCP: null,
+      pendingActionAfterVIP: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    let reactTimer = null;
+    function showReaction(msg) {
+      const el = $('reaction-bubble'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(reactTimer); reactTimer = setTimeout(() => el.classList.remove('show'), 1050);
+    }
+
+    function syncVIPUI() {
+      const topBtn = $('btn-top-vip');
+      const strip = $('home-vip-strip');
+      const gate = $('vip-gated-wrap');
+      if (state.isVIP) {
+        topBtn.textContent = '👑 已解锁典藏版';
+        topBtn.classList.add('unlocked');
+        strip.classList.add('unlocked');
+        $('vip-strip-icon').textContent = '✅';
+        $('vip-strip-text').textContent = `典藏版已激活（${state.vipCode}）· 全部权益永久畅玩`;
+        $('vip-strip-cta').textContent = '已解锁';
+        gate.classList.remove('locked');
+      } else {
+        topBtn.textContent = '🔑 兑换解锁';
+        topBtn.classList.remove('unlocked');
+        strip.classList.remove('unlocked');
+        $('vip-strip-icon').textContent = '👑';
+        $('vip-strip-text').textContent = '已有小红书兑换码？点此提前激活典藏版全权限';
+        $('vip-strip-cta').textContent = '输入兑换码';
+        gate.classList.add('locked');
+      }
+    }
+
+    function initVIPStatus() {
+      try {
+        const saved = localStorage.getItem(VIP_KEY) || '';
+        if (saved && verifyRedeemCode(saved)) {
+          state.isVIP = true;
+          state.vipCode = saved;
+        }
+      } catch {}
+      // Also support auto-redeem via URL parameter ?code=KC26-XXXX-YYYY !
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlCode = params.get('code');
+        if (urlCode && verifyRedeemCode(urlCode)) {
+          const clean = urlCode.trim().toUpperCase();
+          state.isVIP = true;
+          state.vipCode = clean;
+          localStorage.setItem(VIP_KEY, clean);
+        }
+      } catch {}
+      syncVIPUI();
+    }
+
+    function requireVIP(callback) {
+      if (state.isVIP) { callback(); return; }
+      state.pendingActionAfterVIP = callback;
+      $('vip-code-err').textContent = '';
+      $('vip-code-input').value = '';
+      openModal('modal-vip');
+      setTimeout(() => $('vip-code-input').focus(), 120);
+    }
+
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; } }
+    function saveHistory(res) {
+      try {
+        const list = loadHistory().filter(item => !(item.code === res.code && item.nickname === res.nickname && item.mode === res.mode));
+        list.unshift({ ...res, savedAt: new Date().toISOString().slice(5, 10) });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 6)));
+        renderHistoryBar();
+      } catch {}
+    }
+
+    function renderHistoryBar() {
+      const list = loadHistory(), bar = $('history-bar'), wrap = $('history-chips');
+      if (!list.length) { bar.classList.remove('visible'); return; }
+      bar.classList.add('visible'); wrap.innerHTML = '';
+      list.forEach(item => {
+        const chip = document.createElement('button'); chip.className = 'history-chip';
+        const tag = item.mode === 'work' ? '💼' : (item.mode === 'love' ? '💕' : '✨');
+        chip.textContent = `${tag} ${item.code} · ${item.nickname || TYPES[item.code].archetype} (${item.savedAt})`;
+        chip.addEventListener('click', () => { SoundFX.click(); state.lastResult = item; renderResult(item); showScreen('screen-result'); });
+        wrap.appendChild(chip);
+      });
+    }
+
+    /* ============================================================
+       7. QUIZ & RESULT
+       ============================================================ */
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIdx], total = state.activeQuestions.length;
+      const modeTag = state.mode === 'work' ? '职场剧场' : (state.mode === 'love' ? '恋爱剧场' : '灵魂剧场');
+      $('progress-label').textContent = `${modeTag} 第 ${state.currentIdx + 1} / ${total} 幕`;
+      $('axis-chip').textContent = q.axisName;
+      $('progress-fill').style.width = `${Math.max(7, (state.currentIdx / total) * 100)}%`;
+
+      const emojiEl = $('q-emoji'); emojiEl.textContent = q.emoji;
+      emojiEl.style.animation = 'none'; void emojiEl.offsetWidth; emojiEl.style.animation = 'bounceIn 0.36s ease';
+      $('q-scene').textContent = q.scene;
+      $('q-text').textContent = q.text;
+
+      const list = $('options-list'); list.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D'], chosenIdx = state.answers[state.currentIdx];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (chosenIdx === idx ? ' selected' : '');
+        btn.innerHTML = `<span class="option-key">${keys[idx]}</span><div class="option-body"><div class="option-title">${opt.title}</div><div class="option-sub">${opt.sub}</div></div>`;
+        btn.addEventListener('click', () => selectOption(idx));
+        list.appendChild(btn);
+      });
+      $('btn-prev').disabled = state.currentIdx === 0;
+      $('btn-prev').style.opacity = state.currentIdx === 0 ? '0.45' : '1';
+    }
+
+    let isTransitioning = false;
+    function selectOption(optIdx) {
+      if (isTransitioning) return;
+      isTransitioning = true; SoundFX.select();
+      const q = state.activeQuestions[state.currentIdx];
+      state.answers[state.currentIdx] = optIdx;
+      document.querySelectorAll('.option-btn').forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+      showReaction(q.options[optIdx].react);
+      setTimeout(() => {
+        isTransitioning = false;
+        if (state.currentIdx < state.activeQuestions.length - 1) { state.currentIdx++; renderQuestion(); }
+        else { $('progress-fill').style.width = '100%'; runAnalysis(); }
+      }, 270);
+    }
+
+    function calculateResult() {
+      const sums = { EI: 0, SN: 0, TF: 0, JP: 0 }, maxSums = { EI: 0, SN: 0, TF: 0, JP: 0 };
+      state.activeQuestions.forEach((q, idx) => {
+        const ansIdx = state.answers[idx] ?? 0;
+        sums[q.axis] += q.options[ansIdx].score * q.weight;
+        maxSums[q.axis] += 3 * q.weight;
+      });
+      const axes = [
+        { key: 'EI', left: 'E', leftLabel: 'E 外向聚能', right: 'I', rightLabel: 'I 内向充电' },
+        { key: 'SN', left: 'S', leftLabel: 'S 务实细节', right: 'N', rightLabel: 'N 脑洞直觉' },
+        { key: 'TF', left: 'T', leftLabel: 'T 理性逻辑', right: 'F', rightLabel: 'F 共情感受' },
+        { key: 'JP', left: 'J', leftLabel: 'J 秩序计划', right: 'P', rightLabel: 'P 随性探索' }
+      ];
+      let code = '';
+      const breakdown = axes.map(ax => {
+        const raw = sums[ax.key], max = maxSums[ax.key] || 1;
+        let leftPct = Math.round(50 + (raw / max) * 44);
+        if (leftPct === 50) leftPct = raw >= 0 ? 52 : 48;
+        const rightPct = 100 - leftPct, winner = leftPct >= 50 ? ax.left : ax.right;
+        code += winner;
+        return { ...ax, leftPct, rightPct, winner };
+      });
+      return { code, breakdown, nickname: state.nickname.trim(), mode: state.mode };
+    }
+
+    function runAnalysis() {
+      showScreen('screen-analyzing');
+      const steps = ['正在测算四维性格倾向...', '正在绘制六维灵魂能力雷达...', '正在生成隐藏黑化形态与职场/恋爱档案...', '你的专属典藏灵魂说明书已就绪 ✨'];
+      let i = 0; $('analyzing-log').textContent = steps[0];
+      const timer = setInterval(() => {
+        i++;
+        if (i < steps.length) $('analyzing-log').textContent = steps[i];
+        else {
+          clearInterval(timer);
+          state.lastResult = calculateResult();
+          saveHistory(state.lastResult);
+          renderResult(state.lastResult);
+          showScreen('screen-result');
+          SoundFX.fanfare();
+          launchConfetti();
+        }
+      }, 330);
+    }
+
+    function updateDualStateUI() {
+      if (!state.lastResult) return;
+      const info = TYPES[state.lastResult.code], box = $('dual-state-box');
+      if (state.isDarkSide) {
+        box.classList.add('dark-state');
+        $('dual-state-title').textContent = '🪫 电量低于 5% · 隐藏黑化形态';
+        $('btn-toggle-dark').textContent = '☀️ 切回：满电日常形态';
+        $('dual-state-text').textContent = info.darkSide;
+      } else {
+        box.classList.remove('dark-state');
+        $('dual-state-title').textContent = '☀️ 满电日常形态（正常营业中）';
+        $('btn-toggle-dark').textContent = '🪫 切换：电量低于5%黑化形态';
+        $('dual-state-text').textContent = info.desc;
+      }
+    }
+
+    function updateSpecialTabUI() {
+      if (!state.lastResult) return;
+      const info = TYPES[state.lastResult.code], card = $('special-card');
+      document.querySelectorAll('.special-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.sp === state.specialTab));
+      if (state.specialTab === 'love') {
+        card.classList.add('love-theme');
+        $('special-headline').textContent = `💕 恋爱心动人设：${info.love.title}`;
+        $('special-grid').innerHTML = `<div class="work-item"><strong>💘 藏不住的动心信号</strong><span>${info.love.crush}</span></div><div class="work-item"><strong>🚩 一秒下头踩雷瞬间</strong><span>${info.love.redFlag}</span></div><div class="work-item" style="grid-column:1/-1;"><strong>✨ 拿捏 TA 的恋爱秘籍</strong><span>${info.love.tip}</span></div>`;
+      } else {
+        card.classList.remove('love-theme');
+        $('special-headline').textContent = `💼 职场工位人设：${info.work.title}`;
+        $('special-grid').innerHTML = `<div class="work-item"><strong>🪑 工位灵魂标配</strong><span>${info.work.desk}</span></div><div class="work-item"><strong>💢 一秒想辞职瞬间</strong><span>${info.work.trigger}</span></div><div class="work-item" style="grid-column:1/-1;"><strong>🚀 升职/反内耗隐藏秘籍</strong><span>${info.work.tip}</span></div>`;
+      }
+    }
+
+    function renderResult(res) {
+      state.isDarkSide = false;
+      state.specialTab = res.mode === 'love' ? 'love' : 'work';
+      const info = TYPES[res.code], grp = GROUPS[info.group];
+
+      $('result-banner').style.background = `linear-gradient(135deg, ${grp.soft} 0%, #FFFFFF 100%)`;
+      const modeName = res.mode === 'work' ? '职场' : (res.mode === 'love' ? '恋爱' : '灵魂');
+      $('res-owner').textContent = res.nickname ? `✨ ${res.nickname} 的${modeName}档案` : `✨ 你的专属${modeName}档案`;
+      $('res-group').textContent = grp.name;
+      $('res-group').style.background = grp.color;
+      $('res-code').textContent = res.code;
+      $('res-code').style.color = grp.color;
+      $('res-title').textContent = res.mode === 'work' ? `${info.work.title} · ${info.archetype}` : (res.mode === 'love' ? `${info.love.title} · ${info.archetype}` : `${info.archetype} · ${info.persona}`);
+      $('res-sub').textContent = info.sub;
+      $('res-mascot').innerHTML = getMascotSVG(res.code);
+      $('res-tags').innerHTML = info.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+      $('res-quote').textContent = `“ ${info.quote} ”`;
+
+      const axesGrid = $('axes-grid'); axesGrid.innerHTML = '';
+      res.breakdown.forEach(ax => {
+        const lw = ax.leftPct >= 50;
+        const row = document.createElement('div');
+        row.innerHTML = `<div class="axis-row-top"><span class="${lw ? 'winner' : 'loser'}">${ax.leftLabel} ${ax.leftPct}%</span><span class="${!lw ? 'winner' : 'loser'}">${ax.rightPct}% ${ax.rightLabel}</span></div><div class="axis-bar"><div class="axis-fill-left" style="width:${ax.leftPct}%;background:${lw ? grp.color : '#D6D0C6'};border-right:2px solid #1C1917;"></div><div style="flex:1;background:${!lw ? grp.accent : '#EFEAE2'};"></div></div>`;
+        axesGrid.appendChild(row);
+      });
+
+      $('radar-wrap').innerHTML = buildRadarSVG(res.breakdown, grp.color);
+      updateDualStateUI();
+      updateSpecialTabUI();
+      $('res-superpower').textContent = info.superpower;
+      $('res-weakness').textContent = info.weakness;
+      $('res-recharge').textContent = info.recharge;
+      $('res-lucky').textContent = info.lucky;
+
+      const matchWrap = $('res-matches'); matchWrap.innerHTML = '';
+      info.matches.forEach(mCode => {
+        const chip = document.createElement('button'); chip.className = 'match-chip';
+        chip.textContent = `💘 测 ${res.code} × ${mCode}`;
+        chip.addEventListener('click', () => {
+          SoundFX.click();
+          requireVIP(() => {
+            $('cp-type-a').value = res.code;
+            $('cp-name-a').value = res.nickname || '';
+            $('cp-type-b').value = mCode;
+            $('cp-name-b').value = '';
+            showScreen('screen-cp');
+            renderCPResult();
+          });
+        });
+        matchWrap.appendChild(chip);
+      });
+      syncVIPUI();
+    }
+
+    /* ============================================================
+       8. POSTER ENGINE (Including NEW Ultra-Long Full Report PNG!)
+       ============================================================ */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 5) {
+      const chars = Array.from(text); let line = ''; const lines = [];
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line !== '') {
+          lines.push(line); line = chars[i]; if (lines.length >= maxLines - 1) break;
+        } else line = test;
+      }
+      if (line) lines.push(line);
+      lines.forEach((l, idx) => ctx.fillText(l, x, y + idx * lineHeight));
+      return lines.length;
+    }
+
+    function generatePoster(res, style = 'long') {
+      const info = TYPES[res.code], grp = GROUPS[info.group];
+      const today = new Date().toISOString().slice(0, 10);
+
+      // --- STYLE 0: VIP FULL LONG REPORT (900x1860) ---
+      if (style === 'long') {
+        const W = 900, H = 1860;
+        const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FAF7F2'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#DFD8CE';
+        for (let gx = 30; gx < W; gx += 32) for (let gy = 30; gy < H; gy += 32) { ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, Math.PI * 2); ctx.fill(); }
+
+        drawRoundRect(ctx, 52, 46, W - 96, H - 92, 34); ctx.fillStyle = '#1C1917'; ctx.fill();
+        drawRoundRect(ctx, 42, 36, W - 96, H - 92, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+
+        ctx.save(); drawRoundRect(ctx, 42, 36, W - 96, 336, 34); ctx.clip();
+        ctx.fillStyle = grp.soft; ctx.fillRect(42, 36, W - 96, 336); ctx.restore();
+        ctx.beginPath(); ctx.moveTo(42, 372); ctx.lineTo(W - 54, 372); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+
+        // Top tags
+        const ownerText = res.nickname ? `👑 ${res.nickname} 的典藏灵魂诊断书` : '👑 2026 典藏版 MBTI 灵魂诊断书';
+        ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+        const ow = ctx.measureText(ownerText).width + 36;
+        drawRoundRect(ctx, 78, 68, ow, 44, 22); ctx.fillStyle = '#1C1917'; ctx.fill();
+        ctx.fillStyle = '#FACC15'; ctx.fillText(ownerText, 96, 98);
+
+        ctx.font = '900 112px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color;
+        ctx.fillText(res.code, 78, 228);
+        ctx.font = '900 30px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+        ctx.fillText(`${info.archetype} · ${info.persona}`, 80, 282);
+        ctx.font = '700 21px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E';
+        ctx.fillText(info.sub, 80, 326);
+
+        drawRoundRect(ctx, W - 242, 146, 152, 152, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        drawMascotOnCanvas(ctx, res.code, W - 236, 152, 140);
+
+        // 4 Axes compact
+        let by = 414;
+        ctx.font = '900 23px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+        ctx.fillText('📊 四维灵魂成分', 78, by);
+        by += 22;
+        res.breakdown.forEach(ax => {
+          const lw = ax.leftPct >= 50;
+          ctx.font = '800 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+          ctx.fillStyle = lw ? '#1C1917' : '#8C8680'; ctx.fillText(`${ax.leftLabel} ${ax.leftPct}%`, 78, by + 18);
+          ctx.textAlign = 'right'; ctx.fillStyle = !lw ? '#1C1917' : '#8C8680'; ctx.fillText(`${ax.rightPct}% ${ax.rightLabel}`, W - 86, by + 18);
+          ctx.textAlign = 'left';
+          const tw = W - 164, leftW = Math.round((tw * ax.leftPct) / 100);
+          drawRoundRect(ctx, 78, by + 26, tw, 18, 9); ctx.fillStyle = !lw ? grp.accent : '#EFEAE2'; ctx.fill();
+          ctx.save(); drawRoundRect(ctx, 78, by + 26, tw, 18, 9); ctx.clip();
+          ctx.fillStyle = lw ? grp.color : '#D6D0C6'; ctx.fillRect(78, by + 26, leftW, 18); ctx.restore();
+          drawRoundRect(ctx, 78, by + 26, tw, 18, 9); ctx.lineWidth = 2; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+          by += 60;
+        });
+
+        const drawSection = (title, body, yy, h, bg, darkText = false) => {
+          drawRoundRect(ctx, 78, yy, W - 164, h, 20); ctx.fillStyle = bg; ctx.fill();
+          ctx.lineWidth = 2.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+          ctx.font = '900 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+          ctx.fillStyle = darkText ? '#FACC15' : '#1C1917'; ctx.fillText(title, 102, yy + 38);
+          ctx.font = '600 19.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+          ctx.fillStyle = darkText ? '#F5F5F4' : '#3F3A36';
+          wrapCanvasText(ctx, body, 102, yy + 72, W - 212, 31, 4);
+        };
+
+        drawSection('☀️ 满电日常说明书', info.desc, 692, 184, '#FAF8F5', false);
+        drawSection('🪫 电量低于 5% · 隐藏黑化形态', info.darkSide, 896, 174, '#1C1917', true);
+        drawSection(`💼 职场工位人设：${info.work.title}`, `🪑 标配：${info.work.desk}  |  💢 辞职瞬间：${info.work.trigger}  |  🚀 秘籍：${info.work.tip}`, 1090, 184, '#EFF6FF', false);
+        drawSection(`💕 恋爱心动档案：${info.love.title}`, `💘 动心信号：${info.love.crush}  |  🚩 下头雷区：${info.love.redFlag}  |  ✨ 拿捏秘籍：${info.love.tip}`, 1294, 184, '#FDF2F8', false);
+        drawSection('✨ 天赋技能 · 回血方式 · 天选拍档', `🌟 技能：${info.superpower}  🔋 回血：${info.recharge}  💘 拍档：${info.matches.join(' / ')}`, 1498, 174, '#FEFCE8', false);
+
+        ctx.font = '800 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#44403C';
+        ctx.fillText(SITE_CONFIG.brandName, 78, 1742);
+        ctx.font = '600 16px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#78716C';
+        ctx.fillText(`${SITE_CONFIG.posterFooterCta}  ·  ${today}`, 78, 1770);
+        return canvas.toDataURL('image/png');
+      }
+
+      // --- 3:4 POSTER STYLES (900x1200) ---
+      const W = 900, H = 1200;
+      const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      if (style === 'receipt') {
+        ctx.fillStyle = '#EAE5DC'; ctx.fillRect(0, 0, W, H);
+        const rx = 110, ry = 55, rw = 680, rh = 1090;
+        ctx.fillStyle = 'rgba(28,25,23,0.12)'; ctx.fillRect(rx + 12, ry + 14, rw, rh);
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath(); ctx.moveTo(rx, ry);
+        for (let x = rx; x < rx + rw; x += 20) { ctx.lineTo(x + 10, ry - 10); ctx.lineTo(x + 20, ry); }
+        ctx.lineTo(rx + rw, ry + rh);
+        for (let x = rx + rw; x > rx; x -= 20) { ctx.lineTo(x - 10, ry + rh + 10); ctx.lineTo(x - 20, ry + rh); }
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#1C1917'; ctx.textAlign = 'center';
+        ctx.font = '900 32px "PingFang SC", "Microsoft YaHei", monospace';
+        ctx.fillText('MBTI 灵魂便利店 · 人类小票', W / 2, 124);
+        ctx.font = '700 17px monospace'; ctx.fillStyle = '#78716C';
+        ctx.fillText(`ORDER #2026-${res.code}   DATE: ${today}`, W / 2, 156);
+
+        const drawDash = (yy) => { ctx.beginPath(); ctx.setLineDash([8, 6]); ctx.moveTo(rx + 42, yy); ctx.lineTo(rx + rw - 42, yy); ctx.lineWidth = 2; ctx.strokeStyle = '#A8A29E'; ctx.stroke(); ctx.setLineDash([]); };
+        drawDash(182);
+        drawMascotOnCanvas(ctx, res.code, W / 2 - 68, 196, 136);
+        ctx.font = '900 88px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color; ctx.fillText(res.code, W / 2, 408);
+        ctx.font = '900 26px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(`${info.archetype} · ${info.persona}`, W / 2, 448);
+        ctx.font = '700 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E'; ctx.fillText(`顾客：${res.nickname || '匿名地球人类'}  |  ${grp.name}`, W / 2, 484);
+
+        drawDash(512);
+        ctx.textAlign = 'left'; ctx.font = '800 19px "PingFang SC", monospace'; ctx.fillStyle = '#78716C'; ctx.fillText('ITEM / 灵魂成分', rx + 46, 548);
+        ctx.textAlign = 'right'; ctx.fillText('QTY / 含量', rx + rw - 46, 548);
+        let iy = 590;
+        res.breakdown.forEach(ax => {
+          const wl = ax.leftPct >= 50;
+          ctx.textAlign = 'left'; ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(wl ? ax.leftLabel : ax.rightLabel, rx + 46, iy);
+          ctx.textAlign = 'right'; ctx.fillStyle = grp.color; ctx.fillText(`${wl ? ax.leftPct : ax.rightPct}.0%`, rx + rw - 46, iy);
+          iy += 44;
+        });
+
+        drawDash(766);
+        ctx.textAlign = 'left'; ctx.font = '800 20px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+        ctx.fillText(`🏷️ 标签：${info.tags.join(' ')}`, rx + 46, 806);
+        ctx.fillText(`💼 工位：${info.work.title}`, rx + 46, 844);
+        ctx.fillText(`💕 恋爱：${info.love.title}`, rx + 46, 882);
+        ctx.font = '700 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#44403C';
+        wrapCanvasText(ctx, `备注：${info.quote}`, rx + 46, 926, rw - 92, 30, 2);
+
+        drawDash(986);
+        let bx = rx + 92;
+        [4,2,6,2,3,5,2,4,2,6,3,2,5,3,4,2,6,2,3,5,2,4,3,6,2,4,2,5,3,4,2,6,2,3,4,2,5,3,4,2].forEach((bw, idx) => { if (idx % 2 === 0) { ctx.fillStyle = '#1C1917'; ctx.fillRect(bx, 1006, bw * 2.1, 52); } bx += bw * 2.1 + 3; });
+        ctx.textAlign = 'center'; ctx.font = '700 16px "PingFang SC", monospace'; ctx.fillStyle = '#78716C';
+        ctx.fillText(`${SITE_CONFIG.brandName} · ${SITE_CONFIG.posterFooterCta}`, W / 2, 1106);
+        return canvas.toDataURL('image/png');
+      }
+
+      if (style === 'cover') {
+        ctx.fillStyle = grp.soft; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = grp.color; ctx.fillRect(0, 0, W, 24);
+        ctx.font = '900 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+        const topLabel = '✨ 2026 MBTI 典藏灵魂说明书';
+        const tw = ctx.measureText(topLabel).width + 52;
+        drawRoundRect(ctx, (W - tw) / 2, 72, tw, 58, 29); ctx.fillStyle = '#1C1917'; ctx.fill();
+        ctx.fillStyle = '#FACC15'; ctx.textAlign = 'center'; ctx.fillText(topLabel, W / 2, 111);
+
+        drawRoundRect(ctx, 68, 166, W - 124, 300, 34); ctx.fillStyle = '#1C1917'; ctx.fill();
+        drawRoundRect(ctx, 56, 154, W - 124, 300, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        ctx.font = '900 148px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color; ctx.fillText(res.code, W / 2, 306);
+        ctx.font = '900 42px "PingFang SC", "Microsoft YaHei", sans-serif';
+        const mtw = ctx.measureText(info.persona).width + 36;
+        ctx.fillStyle = '#FDE047'; ctx.fillRect((W - mtw) / 2, 366, mtw, 24);
+        ctx.fillStyle = '#1C1917'; ctx.fillText(info.persona, W / 2, 392);
+
+        drawRoundRect(ctx, W / 2 - 140, 496, 280, 280, 56); ctx.fillStyle = '#1C1917'; ctx.fill();
+        drawRoundRect(ctx, W / 2 - 148, 488, 280, 280, 56); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        drawMascotOnCanvas(ctx, res.code, W / 2 - 128, 508, 240);
+
+        ctx.font = '900 31px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(info.sub, W / 2, 836);
+        ctx.font = '800 24px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color; ctx.fillText(info.tags.join('  '), W / 2, 890);
+        drawRoundRect(ctx, 130, 944, W - 260, 68, 34); ctx.fillStyle = '#FEF08A'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        ctx.font = '900 25px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(res.nickname ? `✨ ${res.nickname} 的专属打卡档案` : '👉 评论区晒出你的 MBTI 找搭子', W / 2, 988);
+
+        ctx.font = '700 18px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E';
+        ctx.fillText(`${SITE_CONFIG.brandName} · ${SITE_CONFIG.posterFooterCta}`, W / 2, 1120);
+        return canvas.toDataURL('image/png');
+      }
+
+      const isDark = style === 'dark';
+      ctx.fillStyle = isDark ? '#0F0E13' : '#FAF7F2'; ctx.fillRect(0, 0, W, H);
+      drawRoundRect(ctx, 56, 56, W - 104, H - 112, 34); ctx.fillStyle = isDark ? grp.color : '#1C1917'; ctx.fill();
+      drawRoundRect(ctx, 46, 46, W - 104, H - 112, 34); ctx.fillStyle = isDark ? '#18161F' : '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
+      ctx.save(); drawRoundRect(ctx, 46, 46, W - 104, 336, 34); ctx.clip(); ctx.fillStyle = isDark ? '#231F2E' : grp.soft; ctx.fillRect(46, 46, W - 104, 336); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(46, 382); ctx.lineTo(W - 58, 382); ctx.lineWidth = 3.5; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
+
+      const ownerText = res.nickname ? `👑 ${res.nickname} 的典藏档案` : '👑 我的 MBTI 典藏档案';
+      ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const ownerW = ctx.measureText(ownerText).width + 38;
+      drawRoundRect(ctx, 84, 80, ownerW, 44, 22); ctx.fillStyle = isDark ? '#18161F' : '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
+      ctx.fillStyle = isDark ? '#F5F5F4' : '#1C1917'; ctx.fillText(ownerText, 103, 110);
+
+      ctx.font = '900 112px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? grp.accent : grp.color; ctx.fillText(res.code, 84, 242);
+      ctx.font = '900 30px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#FFFFFF' : '#1C1917'; ctx.fillText(`${info.archetype} · ${info.persona}`, 86, 296);
+      ctx.font = '700 21px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#D6D3D1' : '#57534E'; ctx.fillText(info.sub, 86, 338);
+      drawRoundRect(ctx, W - 246, 158, 152, 152, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+      drawMascotOnCanvas(ctx, res.code, W - 240, 164, 140);
+
+      drawRoundRect(ctx, 84, 418, W - 176, 106, 20); ctx.fillStyle = isDark ? '#231F2E' : '#FAF8F5'; ctx.fill();
+      ctx.setLineDash([8, 6]); ctx.lineWidth = 2.2; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '700 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#F5F5F4' : '#1C1917';
+      wrapCanvasText(ctx, `“ ${info.quote} ”`, 110, 462, W - 228, 34, 2);
+
+      let barY = 576;
+      res.breakdown.forEach(ax => {
+        const lw = ax.leftPct >= 50;
+        ctx.font = '800 19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillStyle = lw ? (isDark ? '#FFFFFF' : '#1C1917') : '#8C8680'; ctx.fillText(`${ax.leftLabel} ${ax.leftPct}%`, 84, barY + 18);
+        ctx.textAlign = 'right'; ctx.fillStyle = !lw ? (isDark ? '#FFFFFF' : '#1C1917') : '#8C8680'; ctx.fillText(`${ax.rightPct}% ${ax.rightLabel}`, W - 92, barY + 18);
+        ctx.textAlign = 'left';
+        const trackW = W - 176, leftW = Math.round((trackW * ax.leftPct) / 100);
+        drawRoundRect(ctx, 84, barY + 26, trackW, 20, 10); ctx.fillStyle = !lw ? grp.accent : (isDark ? '#2C2838' : '#EFEAE2'); ctx.fill();
+        ctx.save(); drawRoundRect(ctx, 84, barY + 26, trackW, 20, 10); ctx.clip(); ctx.fillStyle = lw ? grp.color : (isDark ? '#3F3A50' : '#D6D0C6'); ctx.fillRect(84, barY + 26, leftW, 20); ctx.restore();
+        drawRoundRect(ctx, 84, barY + 26, trackW, 20, 10); ctx.lineWidth = 2.2; ctx.strokeStyle = isDark ? '#524C66' : '#1C1917'; ctx.stroke();
+        barY += 72;
+      });
+
+      const boxY = 890, boxW = (W - 196) / 2;
+      drawRoundRect(ctx, 84, boxY, boxW, 120, 18); ctx.fillStyle = isDark ? '#231F2E' : grp.soft; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
+      ctx.font = '900 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#E7E5E4' : '#1C1917'; ctx.fillText('💼 职场工位人设', 104, boxY + 38);
+      ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? grp.accent : grp.color; ctx.fillText(info.work.title, 104, boxY + 84);
+
+      drawRoundRect(ctx, 84 + boxW + 20, boxY, boxW, 120, 18); ctx.fillStyle = isDark ? '#2A251B' : '#FDF2F8'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = isDark ? '#FACC15' : '#1C1917'; ctx.stroke();
+      ctx.font = '900 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#FDE047' : '#1C1917'; ctx.fillText('💕 恋爱心动人设', 104 + boxW + 20, boxY + 38);
+      ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#F5F5F4' : '#DB2777'; ctx.fillText(info.love.title, 104 + boxW + 20, boxY + 84);
+
+      ctx.font = '700 17px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#8C8680';
+      ctx.fillText(SITE_CONFIG.brandName, 84, 1094);
+      ctx.textAlign = 'right'; ctx.fillText(`${SITE_CONFIG.posterFooterCta} · ${today}`, W - 92, 1094);
+      return canvas.toDataURL('image/png');
+    }
+
+    function generateCPPoster(cp) {
+      const W = 900, H = 1200, canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFF5F8'; ctx.fillRect(0, 0, W, H);
+      drawRoundRect(ctx, 56, 56, W - 104, H - 112, 34); ctx.fillStyle = '#1C1917'; ctx.fill();
+      drawRoundRect(ctx, 46, 46, W - 104, H - 112, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+      ctx.save(); drawRoundRect(ctx, 46, 46, W - 104, 446, 34); ctx.clip();
+      const grad = ctx.createLinearGradient(46, 46, W - 58, 492); grad.addColorStop(0, '#FCE7F3'); grad.addColorStop(1, '#FEF3C7');
+      ctx.fillStyle = grad; ctx.fillRect(46, 46, W - 104, 446); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(46, 492); ctx.lineTo(W - 58, 492); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+
+      ctx.textAlign = 'center'; ctx.font = '900 24px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+      ctx.fillText('💘 MBTI 双人灵魂契合度报告', W / 2, 102);
+      drawRoundRect(ctx, 210, 134, 146, 146, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+      drawMascotOnCanvas(ctx, cp.codeA, 218, 142, 130);
+      drawRoundRect(ctx, 544, 134, 146, 146, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+      drawMascotOnCanvas(ctx, cp.codeB, 552, 142, 130);
+
+      ctx.font = '900 44px "PingFang SC", sans-serif'; ctx.fillStyle = '#DB2777'; ctx.fillText('×', W / 2, 224);
+      ctx.font = '900 26px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(`${cp.nameA} (${cp.codeA})  ×  ${cp.nameB} (${cp.codeB})`, W / 2, 330);
+      ctx.font = '900 94px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#DB2777'; ctx.fillText(`${cp.score}%`, W / 2, 424);
+      ctx.font = '900 28px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(`「${cp.rank}」`, W / 2, 470);
+
+      ctx.textAlign = 'left';
+      const drawBlock = (title, body, yy, h, bg) => {
+        drawRoundRect(ctx, 84, yy, W - 176, h, 20); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        ctx.font = '900 21px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(title, 108, yy + 36);
+        ctx.font = '600 19.5px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#3F3A36';
+        wrapCanvasText(ctx, body, 108, yy + 70, W - 224, 31, 3);
+      };
+      drawBlock('⚡ 化学反应解析', cp.chemistry, 520, 166, '#FAF8F5');
+      drawBlock('🍬 高甜默契时刻', cp.sweet, 706, 142, '#FDF2F8');
+      drawBlock('🛡️ 关系保鲜秘籍', cp.tip, 868, 152, '#FEF9C3');
+
+      ctx.font = '700 17px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#78716C';
+      ctx.fillText(SITE_CONFIG.brandName, 84, 1094);
+      ctx.textAlign = 'right'; ctx.fillText(SITE_CONFIG.posterFooterCta, W - 92, 1094);
+      return canvas.toDataURL('image/png');
+    }
+
+    /* ============================================================
+       9. CONFETTI, MODALS & EVENT WIRING
+       ============================================================ */
+    function launchConfetti() {
+      const canvas = $('confetti-canvas'), ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ['#7C3AED', '#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#FACC15'];
+      const pieces = Array.from({ length: 72 }, () => ({ x: Math.random() * canvas.width, y: -20 - Math.random() * 120, w: 8 + Math.random() * 6, h: 5 + Math.random() * 6, vx: (Math.random() - 0.5) * 4.5, vy: 3 + Math.random() * 4.5, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.18, color: colors[Math.floor(Math.random() * colors.length)] }));
+      let frames = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.rot += p.vrot; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); });
+        if (++frames < 125) requestAnimationFrame(step); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+
+    function populateCPSelects() {
+      const selA = $('cp-type-a'), selB = $('cp-type-b');
+      Object.entries(TYPES).forEach(([code, info]) => {
+        selA.add(new Option(`${code} · ${info.persona}`, code));
+        selB.add(new Option(`${code} · ${info.persona}`, code));
+      });
+      selA.value = 'ENFP'; selB.value = 'INTJ';
+    }
+
+    function renderCPResult() {
+      const cp = computeCPMatch($('cp-type-a').value, $('cp-type-b').value, $('cp-name-a').value, $('cp-name-b').value);
+      state.lastCP = cp;
+      $('cp-avatar-a').innerHTML = getMascotSVG(cp.codeA);
+      $('cp-avatar-b').innerHTML = getMascotSVG(cp.codeB);
+      $('cp-pair-label').textContent = `${cp.nameA} (${cp.codeA}) × ${cp.nameB} (${cp.codeB})`;
+      $('cp-score').textContent = `${cp.score}%`;
+      $('cp-rank').textContent = cp.rank;
+      $('cp-tagline').textContent = cp.tagline;
+      $('cp-chemistry').textContent = cp.chemistry;
+      $('cp-sweet').textContent = cp.sweet;
+      $('cp-clash').textContent = cp.clash;
+      $('cp-tip').textContent = cp.tip;
+      const card = $('cp-result-card'); card.classList.remove('visible'); void card.offsetWidth; card.classList.add('visible');
+      SoundFX.fanfare(); if (cp.score >= 90) launchConfetti();
+    }
+
+    function drawEnergyCard() {
+      SoundFX.select();
+      const tube = $('fortune-tube'); tube.classList.remove('shaking'); void tube.offsetWidth; tube.classList.add('shaking');
+      setTimeout(() => {
+        const f = ENERGY_CARDS[Math.floor(Math.random() * ENERGY_CARDS.length)];
+        $('fortune-grade').textContent = f.grade;
+        $('fortune-headline').textContent = f.title;
+        $('fortune-msg').textContent = f.msg;
+        $('fortune-do').textContent = f.do;
+        $('fortune-dont').textContent = f.dont;
+        $('fortune-ally').textContent = f.ally;
+        $('fortune-result').style.display = 'block';
+        SoundFX.fanfare();
+      }, 450);
+    }
+
+    // Apply Seller Config text
+    $('top-brand-title').textContent = SITE_CONFIG.brandName.split('·')[0].trim();
+    $('lock-shop-hint').textContent = SITE_CONFIG.shopGuideText;
+    $('modal-shop-guide').textContent = SITE_CONFIG.shopGuideText;
+
+    const modeLabels = {
+      full: '🚀 免费开始答题 · 完整灵魂剧场（16幕）',
+      work: '💼 免费开始答题 · 打工人职场版（8幕）',
+      love: '💕 免费开始答题 · 恋爱心动专版（8幕）',
+      quick: '⚡ 免费开始答题 · 30秒极速体验（8幕）'
+    };
+
+    document.querySelectorAll('.mode-card').forEach(card => {
+      card.addEventListener('click', () => {
+        SoundFX.click();
+        document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        state.mode = card.dataset.mode;
+        $('btn-start-label').textContent = modeLabels[state.mode];
+      });
+    });
+
+    $('btn-start').addEventListener('click', () => {
+      SoundFX.click();
+      state.nickname = $('input-nickname').value;
+      state.activeQuestions = state.mode === 'work' ? WORK_QUESTIONS : (state.mode === 'love' ? LOVE_QUESTIONS : (state.mode === 'quick' ? DAILY_QUESTIONS.slice(0, 8) : DAILY_QUESTIONS));
+      state.currentIdx = 0;
+      state.answers = new Array(state.activeQuestions.length).fill(null);
+      renderQuestion();
+      showScreen('screen-quiz');
+    });
+
+    $('btn-prev').addEventListener('click', () => { if (state.currentIdx > 0 && !isTransitioning) { SoundFX.click(); state.currentIdx--; renderQuestion(); } });
+    $('btn-toggle-dark').addEventListener('click', () => { SoundFX.click(); state.isDarkSide = !state.isDarkSide; updateDualStateUI(); });
+    document.querySelectorAll('.special-tab').forEach(btn => btn.addEventListener('click', () => { SoundFX.click(); state.specialTab = btn.dataset.sp; updateSpecialTabUI(); }));
+
+    // VIP Unlock triggers
+    $('btn-top-vip').addEventListener('click', () => {
+      SoundFX.click();
+      if (state.isVIP) { showToast(`👑 典藏版已激活（${state.vipCode}）`); return; }
+      requireVIP(() => {});
+    });
+    $('home-vip-strip').addEventListener('click', () => {
+      SoundFX.click();
+      if (state.isVIP) { showToast(`👑 典藏版已激活（${state.vipCode}）`); return; }
+      requireVIP(() => {});
+    });
+    $('btn-unlock-from-result').addEventListener('click', () => {
+      SoundFX.click();
+      requireVIP(() => {
+        showToast('🎉 解锁成功！欢迎查收完整典藏报告！');
+        launchConfetti();
+      });
+    });
+
+    $('btn-submit-vip').addEventListener('click', () => {
+      const code = $('vip-code-input').value.trim().toUpperCase();
+      if (!code) { $('vip-code-err').textContent = '请输入你的专属兑换码'; return; }
+      if (!verifyRedeemCode(code)) {
+        $('vip-code-err').textContent = '❌ 兑换码无效或格式错误，请核对后重试（如 KC26-XXXX-YYYY）';
+        return;
+      }
+      state.isVIP = true;
+      state.vipCode = code;
+      try { localStorage.setItem(VIP_KEY, code); } catch {}
+      syncVIPUI();
+      closeModal('modal-vip');
+      SoundFX.fanfare();
+      launchConfetti();
+      showToast('👑 兑换成功！已永久解锁本机全部典藏版权益！');
+      if (typeof state.pendingActionAfterVIP === 'function') {
+        const fn = state.pendingActionAfterVIP;
+        state.pendingActionAfterVIP = null;
+        fn();
+      }
+    });
+
+    $('vip-code-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btn-submit-vip').click(); });
+
+    // CP Mode (VIP Gated on calculation)
+    $('btn-nav-cp').addEventListener('click', () => { SoundFX.click(); showScreen('screen-cp'); });
+    $('btn-home-cp').addEventListener('click', () => { SoundFX.click(); showScreen('screen-cp'); });
+    $('btn-go-cp-from-res').addEventListener('click', () => {
+      SoundFX.click();
+      requireVIP(() => {
+        if (state.lastResult) { $('cp-type-a').value = state.lastResult.code; $('cp-name-a').value = state.lastResult.nickname || ''; $('cp-type-b').value = TYPES[state.lastResult.code].matches[0]; }
+        showScreen('screen-cp');
+      });
+    });
+    $('btn-calc-cp').addEventListener('click', () => { SoundFX.click(); requireVIP(renderCPResult); });
+    $('btn-cp-random').addEventListener('click', () => {
+      requireVIP(() => {
+        const all = Object.keys(TYPES);
+        $('cp-type-a').value = all[Math.floor(Math.random() * all.length)];
+        $('cp-type-b').value = all[Math.floor(Math.random() * all.length)];
+        renderCPResult();
+      });
+    });
+
+    // Energy Capsule & General Nav
+    $('btn-open-energy').addEventListener('click', () => { SoundFX.click(); openModal('modal-energy'); });
+    $('btn-draw-fortune').addEventListener('click', drawEnergyCard);
+    $('fortune-tube').addEventListener('click', drawEnergyCard);
+    $('btn-retry').addEventListener('click', () => { SoundFX.click(); showScreen('screen-home'); });
+    $('brand-home').addEventListener('click', () => { SoundFX.click(); showScreen('screen-home'); });
+    $('btn-sound').addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      $('btn-sound').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => { SoundFX.click(); closeModal(btn.dataset.close); }));
+    document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); }));
+
+    // Poster modal
+    let latestPosterURL = '';
+    function refreshPosterPreview() {
+      if (state.posterMode === 'cp' && state.lastCP) {
+        $('poster-tabs').style.display = 'none';
+        $('poster-modal-title').textContent = '💘 双人 CP 契合度纪念海报';
+        latestPosterURL = generateCPPoster(state.lastCP);
+      } else if (state.lastResult) {
+        $('poster-tabs').style.display = 'flex';
+        $('poster-modal-title').textContent = '🖼️ 你的典藏海报 & 诊断书长图';
+        latestPosterURL = generatePoster(state.lastResult, state.posterStyle);
+      }
+      $('poster-img').src = latestPosterURL;
+    }
+
+    $('btn-poster').addEventListener('click', () => {
+      SoundFX.click();
+      requireVIP(() => { if (!state.lastResult) return; state.posterMode = 'single'; refreshPosterPreview(); openModal('modal-poster'); });
+    });
+
+    $('btn-cp-poster').addEventListener('click', () => {
+      SoundFX.click();
+      requireVIP(() => { if (!state.lastCP) return; state.posterMode = 'cp'; refreshPosterPreview(); openModal('modal-poster'); });
+    });
+
+    document.querySelectorAll('.poster-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        SoundFX.click();
+        document.querySelectorAll('.poster-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.posterStyle = tab.dataset.style;
+        refreshPosterPreview();
+      });
+    });
+
+    $('btn-download-poster').addEventListener('click', () => {
+      if (!latestPosterURL) return;
+      SoundFX.click();
+      const a = document.createElement('a'); a.href = latestPosterURL;
+      a.download = state.posterMode === 'cp' && state.lastCP ? `MBTI-CP-${state.lastCP.codeA}x${state.lastCP.codeB}.png` : `MBTI-${state.lastResult.code}-${state.posterStyle}.png`;
+      a.click();
+      showToast('🎉 高清 PNG 已开始保存！');
+    });
+
+    async function copyTextSafe(text, okMsg) {
+      try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+      catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast(okMsg); }
+    }
+
+    $('btn-copy').addEventListener('click', () => {
+      if (!state.lastResult) return; SoundFX.click();
+      const r = state.lastResult, info = TYPES[r.code];
+      const text = [`✨ 测出了我的 MBTI 灵魂说明书：【${r.code} · ${info.persona}】`, `💼 职场人设：${info.work.title}`, `💕 恋爱人设：${info.love.title}`, `🪫 电量<5%黑化形态：${info.darkSide}`, `💘 天选拍档：${info.matches.join(' / ')}`, `#MBTI测试 #${r.code} #灵魂说明书`].join('\n');
+      copyTextSafe(text, '✅ 已复制小红书晒图文案！');
+    });
+
+    $('btn-cp-copy').addEventListener('click', () => {
+      if (!state.lastCP) return; SoundFX.click();
+      const cp = state.lastCP;
+      copyTextSafe(`💘 测了一下【${cp.nameA}(${cp.codeA}) × ${cp.nameB}(${cp.codeB})】的 MBTI 契合度：${cp.score}%！\n🏆 ${cp.rank}\n${cp.tagline}\n#MBTI契合度 #${cp.codeA} #${cp.codeB}`, '✅ 已复制双人 CP 报告文案！');
+    });
+
+    populateCPSelects();
+    initVIPStatus();
+    renderHistoryBar();
+  </script>
+</body>
+</html>
