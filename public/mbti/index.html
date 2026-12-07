@@ -346,6 +346,71 @@
     }
     .result-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
     .tag-pill { background: #FFFFFF; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 800; }
+    .rarity-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed rgba(28, 25, 23, 0.22);
+    }
+    .rarity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1C1917;
+      color: #FACC15;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .purity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FEF08A;
+      color: #1C1917;
+      border: 1.8px solid #1C1917;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .serial-pill {
+      margin-left: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .purity-card {
+      background: linear-gradient(90deg, #FFFBEB 0%, #F3EEFF 100%);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .purity-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .peak-badge {
+      background: #FFFFFF;
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
     .result-body { padding: 20px 22px 24px; }
     .quote-box { background: #FAF8F5; border: 2px dashed var(--ink); border-radius: 16px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; margin-bottom: 18px; }
 
@@ -688,10 +753,22 @@
           </div>
 
           <div id="res-tags" class="result-tags"></div>
+          <div class="rarity-strip">
+            <span id="res-rarity-pill" class="rarity-pill">💎 人群稀有度 8.1%</span>
+            <span id="res-purity-pill" class="purity-pill">🧪 经典全糖款 · 浓度 78%</span>
+            <span id="res-serial-pill" class="serial-pill">NO.26-0001</span>
+          </div>
         </div>
 
         <div class="result-body">
           <div id="res-quote" class="quote-box"></div>
+          <div id="res-purity-card" class="purity-card">
+            <div class="purity-card-top">
+              <span id="res-purity-head">🧪 灵魂浓度解码</span>
+              <span id="res-peak-badge" class="peak-badge">🔥 核心特质</span>
+            </div>
+            <div id="res-purity-desc"></div>
+          </div>
 
           <h3 class="section-title">📊 四维灵魂成分表</h3>
           <div class="visuals-grid">
@@ -1544,7 +1621,67 @@
         code += winner;
         return { ...ax, leftPct, rightPct, winner };
       });
-      return { code, breakdown, nickname: state.nickname.trim(), mode: state.mode };
+      const serialNo = 'NO.26-' + String(Math.floor(1000 + Math.random() * 9000));
+      return { code, breakdown, nickname: state.nickname.trim(), mode: state.mode, serialNo };
+    }
+
+    const RARITY_MAP = {
+      INFJ: { pct: '1.5%', label: '宇宙级稀有灵魂 · Top 1.5%' },
+      ENTJ: { pct: '1.8%', label: '天选稀缺领袖 · Top 1.8%' },
+      INTJ: { pct: '2.1%', label: '高智稀缺物种 · Top 2.1%' },
+      ENFJ: { pct: '2.5%', label: '高能稀缺小太阳 · Top 2.5%' },
+      ENTP: { pct: '3.2%', label: '野生稀有梗王 · Top 3.2%' },
+      INTP: { pct: '3.3%', label: '稀缺灵感学者 · Top 3.3%' },
+      ESTP: { pct: '4.3%', label: '高燃行动玩家 · Top 4.3%' },
+      INFP: { pct: '4.4%', label: '珍藏浪漫灵魂 · Top 4.4%' },
+      ISTP: { pct: '5.4%', label: '酷盖稀缺淡人 · Top 5.4%' },
+      ENFP: { pct: '8.1%', label: '人气爆棚快乐源 · 8.1%' },
+      ESFP: { pct: '8.5%', label: '人间多巴胺担当 · 8.5%' },
+      ESTJ: { pct: '8.7%', label: '核心秩序支柱 · 8.7%' },
+      ISFP: { pct: '8.8%', label: '松弛美学珍藏版 · 8.8%' },
+      ISTJ: { pct: '11.6%', label: '人类靠谱基石 · 11.6%' },
+      ESFJ: { pct: '12.3%', label: '社交温暖核心 · 12.3%' },
+      ISFJ: { pct: '13.8%', label: '世界温柔守护者 · 13.8%' }
+    };
+
+    const PEAK_LABELS = {
+      E: '永动社牛电池',
+      I: '终极社恐结界',
+      S: '务实细节雷达',
+      N: '宇宙级脑洞引擎',
+      T: '人间清醒手术刀',
+      F: '满分共情小雷达',
+      J: '极简秩序天花板',
+      P: 'DDL 终极战神'
+    };
+
+    function computeSoulTraits(res) {
+      const rarity = RARITY_MAP[res.code] || { pct: '6.2%', label: '独特灵魂档案 · 6.2%' };
+      let sumWin = 0;
+      let peakLetter = res.code[0];
+      let peakVal = 50;
+      (res.breakdown || []).forEach(ax => {
+        const winPct = ax.leftPct >= 50 ? ax.leftPct : ax.rightPct;
+        const winLetter = ax.leftPct >= 50 ? ax.left : ax.right;
+        sumWin += winPct;
+        if (winPct > peakVal) { peakVal = winPct; peakLetter = winLetter; }
+      });
+      const purityPct = Math.round(sumWin / 4);
+      let purityTier = '🍹 经典全糖款';
+      let purityDesc = `四维平均倾向浓度 ${purityPct}%：鲜明又不极端，精准拿捏了 ${res.code} 最迷人的灵魂精髓！`;
+      if (purityPct >= 82) {
+        purityTier = '🧪 纯血原教旨';
+        purityDesc = `四维平均倾向浓度高达 ${purityPct}%：教科书级别的纯血 ${res.code}，全网刻板印象都要照着你抄！`;
+      } else if (purityPct < 58) {
+        purityTier = '🦋 边缘变色龙';
+        purityDesc = `四维平均倾向浓度 ${purityPct}%：极其罕见的双面融合体质！不同场合自动切换隐藏马甲，最让人捉摸不透！`;
+      } else if (purityPct < 68) {
+        purityTier = '🧋 半糖平衡派';
+        purityDesc = `四维平均倾向浓度 ${purityPct}%：自带一丝隐藏双面反差，在理性与感性、独处与热闹间切换自如！`;
+      }
+      const peakBadge = `🔥 峰值特质：${peakVal}% ${PEAK_LABELS[peakLetter] || peakLetter}`;
+      const serialNo = res.serialNo || ('NO.26-' + (1000 + ((res.code.charCodeAt(0) * 137 + res.code.charCodeAt(3) * 89 + purityPct * 17) % 8999)));
+      return { rarityPct: rarity.pct, rarityLabel: rarity.label, purityPct, purityTier, purityDesc, peakBadge, serialNo };
     }
 
     function runAnalysis() {
@@ -1613,6 +1750,13 @@
       $('res-sub').textContent = info.sub;
       $('res-mascot').innerHTML = getMascotSVG(res.code);
       $('res-tags').innerHTML = info.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+      const traits = computeSoulTraits(res);
+      $('res-rarity-pill').textContent = `💎 ${traits.rarityLabel}`;
+      $('res-purity-pill').textContent = `${traits.purityTier} · 浓度 ${traits.purityPct}%`;
+      $('res-serial-pill').textContent = traits.serialNo;
+      $('res-purity-head').textContent = `${traits.purityTier}（平均纯度 ${traits.purityPct}%）`;
+      $('res-peak-badge').textContent = traits.peakBadge;
+      $('res-purity-desc').textContent = traits.purityDesc;
       $('res-quote').textContent = `“ ${info.quote} ”`;
 
       const axesGrid = $('axes-grid'); axesGrid.innerHTML = '';
@@ -1675,6 +1819,7 @@
 
     function generatePoster(res, style = 'long') {
       const info = TYPES[res.code], grp = GROUPS[info.group];
+      const traits = computeSoulTraits(res);
       const today = new Date().toISOString().slice(0, 10);
 
       // --- STYLE 0: VIP FULL LONG REPORT (900x1860) ---
@@ -1690,31 +1835,42 @@
         drawRoundRect(ctx, 42, 36, W - 96, H - 92, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill();
         ctx.lineWidth = 4; ctx.strokeStyle = '#1C1917'; ctx.stroke();
 
-        ctx.save(); drawRoundRect(ctx, 42, 36, W - 96, 336, 34); ctx.clip();
-        ctx.fillStyle = grp.soft; ctx.fillRect(42, 36, W - 96, 336); ctx.restore();
-        ctx.beginPath(); ctx.moveTo(42, 372); ctx.lineTo(W - 54, 372); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        ctx.save(); drawRoundRect(ctx, 42, 36, W - 96, 356, 34); ctx.clip();
+        ctx.fillStyle = grp.soft; ctx.fillRect(42, 36, W - 96, 356); ctx.restore();
+        ctx.beginPath(); ctx.moveTo(42, 392); ctx.lineTo(W - 54, 392); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
 
-        // Top tags
+        // Top tags + Serial No
         const ownerText = res.nickname ? `👑 ${res.nickname} 的典藏灵魂诊断书` : '👑 2026 典藏版 MBTI 灵魂诊断书';
         ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif';
         const ow = ctx.measureText(ownerText).width + 36;
-        drawRoundRect(ctx, 78, 68, ow, 44, 22); ctx.fillStyle = '#1C1917'; ctx.fill();
-        ctx.fillStyle = '#FACC15'; ctx.fillText(ownerText, 96, 98);
+        drawRoundRect(ctx, 78, 66, ow, 44, 22); ctx.fillStyle = '#1C1917'; ctx.fill();
+        ctx.fillStyle = '#FACC15'; ctx.fillText(ownerText, 96, 96);
 
-        ctx.font = '900 112px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color;
-        ctx.fillText(res.code, 78, 228);
-        ctx.font = '900 30px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
-        ctx.fillText(`${info.archetype} · ${info.persona}`, 80, 282);
-        ctx.font = '700 21px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E';
-        ctx.fillText(info.sub, 80, 326);
+        ctx.textAlign = 'right'; ctx.font = '800 18px monospace'; ctx.fillStyle = '#57534E';
+        ctx.fillText(traits.serialNo, W - 86, 95);
+        ctx.textAlign = 'left';
 
-        drawRoundRect(ctx, W - 242, 146, 152, 152, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
-        drawMascotOnCanvas(ctx, res.code, W - 236, 152, 140);
+        ctx.font = '900 110px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color;
+        ctx.fillText(res.code, 78, 220);
+        ctx.font = '900 29px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+        ctx.fillText(`${info.archetype} · ${info.persona}`, 80, 270);
+        ctx.font = '700 20px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E';
+        ctx.fillText(info.sub, 80, 308);
+
+        // Rarity & Purity Badges inside Header
+        const rpText = `💎 ${traits.rarityLabel}   |   ${traits.purityTier} · 浓度${traits.purityPct}%`;
+        ctx.font = '800 19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        const rpw = Math.min(W - 160, ctx.measureText(rpText).width + 34);
+        drawRoundRect(ctx, 78, 328, rpw, 40, 20); ctx.fillStyle = '#FEF08A'; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        ctx.fillStyle = '#1C1917'; ctx.fillText(rpText, 95, 355);
+
+        drawRoundRect(ctx, W - 242, 136, 152, 152, 30); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
+        drawMascotOnCanvas(ctx, res.code, W - 236, 142, 140);
 
         // 4 Axes compact
-        let by = 414;
-        ctx.font = '900 23px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
-        ctx.fillText('📊 四维灵魂成分', 78, by);
+        let by = 430;
+        ctx.font = '900 22px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917';
+        ctx.fillText(`📊 四维灵魂成分  ·  ${traits.peakBadge}`, 78, by);
         by += 22;
         res.breakdown.forEach(ax => {
           const lw = ax.leftPct >= 50;
@@ -1773,14 +1929,14 @@
         ctx.font = '900 32px "PingFang SC", "Microsoft YaHei", monospace';
         ctx.fillText('MBTI 灵魂便利店 · 人类小票', W / 2, 124);
         ctx.font = '700 17px monospace'; ctx.fillStyle = '#78716C';
-        ctx.fillText(`ORDER #2026-${res.code}   DATE: ${today}`, W / 2, 156);
+        ctx.fillText(`${traits.serialNo}  |  RARITY: ${traits.rarityPct}  |  ${today}`, W / 2, 156);
 
         const drawDash = (yy) => { ctx.beginPath(); ctx.setLineDash([8, 6]); ctx.moveTo(rx + 42, yy); ctx.lineTo(rx + rw - 42, yy); ctx.lineWidth = 2; ctx.strokeStyle = '#A8A29E'; ctx.stroke(); ctx.setLineDash([]); };
         drawDash(182);
         drawMascotOnCanvas(ctx, res.code, W / 2 - 68, 196, 136);
         ctx.font = '900 88px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = grp.color; ctx.fillText(res.code, W / 2, 408);
         ctx.font = '900 26px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#1C1917'; ctx.fillText(`${info.archetype} · ${info.persona}`, W / 2, 448);
-        ctx.font = '700 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E'; ctx.fillText(`顾客：${res.nickname || '匿名地球人类'}  |  ${grp.name}`, W / 2, 484);
+        ctx.font = '700 19px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = '#57534E'; ctx.fillText(`顾客：${res.nickname || '匿名地球人类'}  |  ${traits.purityTier}(${traits.purityPct}%)`, W / 2, 484);
 
         drawDash(512);
         ctx.textAlign = 'left'; ctx.font = '800 19px "PingFang SC", monospace'; ctx.fillStyle = '#78716C'; ctx.fillText('ITEM / 灵魂成分', rx + 46, 548);
@@ -1812,11 +1968,11 @@
       if (style === 'cover') {
         ctx.fillStyle = grp.soft; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = grp.color; ctx.fillRect(0, 0, W, 24);
-        ctx.font = '900 28px "PingFang SC", "Microsoft YaHei", sans-serif';
-        const topLabel = '✨ 2026 MBTI 典藏灵魂说明书';
-        const tw = ctx.measureText(topLabel).width + 52;
+        ctx.font = '900 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+        const topLabel = `💎 ${traits.rarityLabel} · ${traits.purityTier}`;
+        const tw = Math.min(W - 80, ctx.measureText(topLabel).width + 52);
         drawRoundRect(ctx, (W - tw) / 2, 72, tw, 58, 29); ctx.fillStyle = '#1C1917'; ctx.fill();
-        ctx.fillStyle = '#FACC15'; ctx.textAlign = 'center'; ctx.fillText(topLabel, W / 2, 111);
+        ctx.fillStyle = '#FACC15'; ctx.textAlign = 'center'; ctx.fillText(topLabel, W / 2, 110);
 
         drawRoundRect(ctx, 68, 166, W - 124, 300, 34); ctx.fillStyle = '#1C1917'; ctx.fill();
         drawRoundRect(ctx, 56, 154, W - 124, 300, 34); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#1C1917'; ctx.stroke();
@@ -1847,11 +2003,16 @@
       ctx.save(); drawRoundRect(ctx, 46, 46, W - 104, 336, 34); ctx.clip(); ctx.fillStyle = isDark ? '#231F2E' : grp.soft; ctx.fillRect(46, 46, W - 104, 336); ctx.restore();
       ctx.beginPath(); ctx.moveTo(46, 382); ctx.lineTo(W - 58, 382); ctx.lineWidth = 3.5; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
 
-      const ownerText = res.nickname ? `👑 ${res.nickname} 的典藏档案` : '👑 我的 MBTI 典藏档案';
-      ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif';
-      const ownerW = ctx.measureText(ownerText).width + 38;
+      const ownerText = res.nickname ? `👑 ${res.nickname} · ${traits.purityTier}(${traits.purityPct}%)` : `👑 ${traits.rarityLabel}`;
+      ctx.font = '800 20px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const ownerW = Math.min(W - 280, ctx.measureText(ownerText).width + 36);
       drawRoundRect(ctx, 84, 80, ownerW, 44, 22); ctx.fillStyle = isDark ? '#18161F' : '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = isDark ? grp.accent : '#1C1917'; ctx.stroke();
-      ctx.fillStyle = isDark ? '#F5F5F4' : '#1C1917'; ctx.fillText(ownerText, 103, 110);
+      ctx.fillStyle = isDark ? '#F5F5F4' : '#1C1917'; ctx.fillText(ownerText, 102, 109);
+
+      const rarPill = `💎 稀有度 ${traits.rarityPct}`;
+      const rw2 = ctx.measureText(rarPill).width + 32;
+      drawRoundRect(ctx, W - 92 - rw2, 80, rw2, 44, 22); ctx.fillStyle = grp.color; ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.fillText(rarPill, W - 76 - rw2, 109);
 
       ctx.font = '900 112px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? grp.accent : grp.color; ctx.fillText(res.code, 84, 242);
       ctx.font = '900 30px "PingFang SC", "Microsoft YaHei", sans-serif'; ctx.fillStyle = isDark ? '#FFFFFF' : '#1C1917'; ctx.fillText(`${info.archetype} · ${info.persona}`, 86, 296);
@@ -2160,8 +2321,8 @@
 
     $('btn-copy').addEventListener('click', () => {
       if (!state.lastResult) return; SoundFX.click();
-      const r = state.lastResult, info = TYPES[r.code];
-      const text = [`✨ 测出了我的 MBTI 灵魂说明书：【${r.code} · ${info.persona}】`, `💼 职场人设：${info.work.title}`, `💕 恋爱人设：${info.love.title}`, `🪫 电量<5%黑化形态：${info.darkSide}`, `💘 天选拍档：${info.matches.join(' / ')}`, `#MBTI测试 #${r.code} #灵魂说明书`].join('\n');
+      const r = state.lastResult, info = TYPES[r.code], traits = computeSoulTraits(r);
+      const text = [`✨ 测出了我的 MBTI 灵魂说明书：【${r.code} · ${info.persona}】`, `💎 ${traits.rarityLabel} ｜ ${traits.purityTier}（浓度${traits.purityPct}%）`, `${traits.peakBadge}`, `💼 职场人设：${info.work.title}`, `💕 恋爱人设：${info.love.title}`, `🪫 电量<5%黑化形态：${info.darkSide}`, `💘 天选拍档：${info.matches.join(' / ')}`, `#MBTI测试 #${r.code} #灵魂说明书`].join('\n');
       copyTextSafe(text, '✅ 已复制小红书晒图文案！');
     });
 
