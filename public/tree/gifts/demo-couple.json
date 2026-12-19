@@ -1,0 +1,16 @@
+{
+  "slug": "demo-couple",
+  "title": "Merry Christmas",
+  "subtitle": "2026 Winter Memories",
+  "recipient": "小晚",
+  "sender": "阿泽",
+  "letter": "2026 年的第一场雪落下来之前，我把这一年的星光和回忆都装进了这棵圣诞树里。\n输入我们的纪念日密码，点亮它吧 ✨",
+  "theme": "rose",
+  "passcode": "0520",
+  "passcodeHint": "提示：体验演示密码是 0520 💕",
+  "musicMode": "musicbox",
+  "musicUrl": "",
+  "showCover": true,
+  "enableGestures": true,
+  "photos": []
+}

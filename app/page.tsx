@@ -448,6 +448,7 @@ export default function Home() {
                 <a href="/zhixian" className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"><span className="text-lg">🧭</span><span>仙人指路<small className="block text-[11px] text-gray-400">喜剧明星相似度测试</small></span></a>
                 <a href="/app" className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 border-t border-gray-100"><span className="text-lg">💡</span><span>想法验证<small className="block text-[11px] text-gray-400">一句话判断值不值得做</small></span></a>
                 <a href="https://aka.doubaocdn.com/s/RSzotL1xYZ" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 border-t border-gray-100"><span className="text-lg">💍</span><span>婚俗礼单<small className="block text-[11px] text-gray-400">中国婚嫁礼数指南 ↗</small></span></a>
+                <a href="/tree/" className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 border-t border-gray-100"><span className="text-lg">🎄</span><span>星光圣诞树<small className="block text-[11px] text-gray-400">3D 手势互动 · 定制冬日回忆</small></span></a>
               </div>
             </details>
             <a href="/learn" className="rounded-lg px-3 py-1.5 text-xs font-medium transition-all" style={{background:'rgba(37,100,248,0.08)', color:'#2564F8', border:'1px solid rgba(37,100,248,0.15)'}}>

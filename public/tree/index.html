@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="champagne">
+<head>
+    <meta charset="UTF-8">
+    <base href="/tree/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lumière Tree · 3D 手势粒子圣诞树</title>
+    <meta name="description" content="为你点亮的 3D 手势粒子圣诞树：挥手成星河，珍藏每一张冬日回忆。">
+    <meta name="theme-color" content="#040b16">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/build/three.module.js",
+            "three/addons/": "./vendor/three/addons/",
+            "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- 初始加载遮罩 -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Lighting the Tree</div>
+    </div>
+
+    <!-- 3D 画布容器 -->
+    <div id="canvas-container"></div>
+
+    <!-- 开屏拆礼物信封 + 4 位纪念日密码锁 -->
+    <div id="gift-cover" hidden>
+        <div class="envelope-card">
+            <div class="wax-seal">❄</div>
+            <div class="cover-eyebrow">A WINTER MEMORY GIFT</div>
+            <h2 class="cover-to" id="cover-to">To 特别的你</h2>
+            <p class="cover-letter" id="cover-letter"></p>
+            <div class="cover-from" id="cover-from">From Lumière</div>
+
+            <!-- 密码锁区（配置了 4 位密码时显示） -->
+            <div id="pin-section" hidden>
+                <p class="pin-hint" id="pin-hint">输入 4 位纪念日密码解锁</p>
+                <div class="pin-dots" id="pin-dots">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="pin-pad" id="pin-pad">
+                    <button type="button" data-digit="1">1</button>
+                    <button type="button" data-digit="2">2</button>
+                    <button type="button" data-digit="3">3</button>
+                    <button type="button" data-digit="4">4</button>
+                    <button type="button" data-digit="5">5</button>
+                    <button type="button" data-digit="6">6</button>
+                    <button type="button" data-digit="7">7</button>
+                    <button type="button" data-digit="8">8</button>
+                    <button type="button" data-digit="9">9</button>
+                    <button type="button" class="pin-action" data-action="clear">清空</button>
+                    <button type="button" data-digit="0">0</button>
+                    <button type="button" class="pin-action" data-action="back">⌫</button>
+                </div>
+            </div>
+
+            <!-- 无密码时的拆礼物按钮 -->
+            <button class="glass-btn primary-btn" id="open-gift-btn" type="button">✨ 点亮我的圣诞树</button>
+        </div>
+    </div>
+
+    <!-- 拖拽上传提示层 -->
+    <div id="drop-overlay" hidden>
+        <div class="drop-box">松开鼠标，将照片挂上圣诞树 ✨</div>
+    </div>
+
+    <!-- 主界面浮层 -->
+    <div id="ui-layer">
+        <!-- 左上角：音乐控制 + 皮肤切换 -->
+        <div class="left-tools">
+            <button class="glass-btn icon-pill" id="music-btn" type="button" title="开关圣诞八音盒">
+                <span class="music-disc" id="music-disc">♪</span>
+                <span id="music-label">音乐</span>
+            </button>
+            <div class="theme-switcher" role="group" aria-label="切换主题皮肤">
+                <button class="theme-dot active" data-theme-id="champagne" type="button" title="香槟金夜"></button>
+                <button class="theme-dot" data-theme-id="rose" type="button" title="粉金雪夜"></button>
+                <button class="theme-dot" data-theme-id="aurora" type="button" title="冰蓝极光"></button>
+            </div>
+        </div>
+
+        <!-- 顶部主标题 -->
+        <header class="hero-header">
+            <h1 id="tree-title">Merry Christmas</h1>
+            <p class="subtitle" id="tree-subtitle">3D Gesture Particle Tree</p>
+        </header>
+
+        <!-- 右上角控制面板 -->
+        <aside class="controls-wrapper">
+            <div class="btn-group merchant-only">
+                <label class="glass-btn">
+                    添加照片
+                    <input type="file" id="file-input" multiple accept="image/*">
+                </label>
+                <label class="glass-btn">
+                    选文件夹
+                    <input type="file" id="folder-input" webkitdirectory directory multiple>
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="glass-btn" id="save-btn" type="button">保存明信片</button>
+                <button class="glass-btn" id="help-btn" type="button">玩法说明</button>
+            </div>
+            <p class="hint-text merchant-only">
+                拖拽旋转 · 滚轮缩放 · 点击照片看故事<br>
+                <kbd>T</kbd> 树 · <kbd>S</kbd> 星云 · <kbd>F</kbd> 照片 · <kbd>H</kbd> 隐藏 UI · <kbd>D</kbd> 调试
+            </p>
+        </aside>
+
+        <!-- 照片聚焦时的专属故事配文浮层 -->
+        <div id="photo-story" hidden>
+            <button class="story-nav" id="story-prev" type="button" aria-label="上一张">‹</button>
+            <div class="story-body">
+                <div class="story-meta">
+                    <span id="story-date">2026.12.25</span>
+                    <span id="story-index">1 / 6</span>
+                </div>
+                <p id="story-caption">愿所有的星光都落在你肩上</p>
+            </div>
+            <button class="story-nav" id="story-next" type="button" aria-label="下一张">›</button>
+        </div>
+
+        <!-- 底部形态切换条 -->
+        <div class="mode-dock" role="group" aria-label="形态切换">
+            <button class="dock-btn active" data-mode="TREE" type="button">✊ 聚成树</button>
+            <button class="dock-btn" data-mode="SCATTER" type="button">🖐️ 星云散开</button>
+            <button class="dock-btn" data-mode="FOCUS" type="button">🤏 抽张回忆</button>
+        </div>
+    </div>
+
+    <!-- 轻量提示条 -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 操作说明弹层 -->
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>隔空手势 · 魔法操控</h2>
+            <p class="onboarding-sub">开启摄像头即可像魔法一样控制粒子与照片</p>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <div>
+                        <strong>握紧拳头</strong>
+                        <span>几千粒星光聚合成圣诞树</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <div>
+                        <strong>张开手掌</strong>
+                        <span>树身炸裂成旋转星云，左右移动手掌控视角</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🤏</span>
+                    <div>
+                        <strong>拇指食指捏合</strong>
+                        <span>抓取一张拍立得照片飞到眼前，查看藏好的配文</span>
+                    </div>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                手机端同样丝滑：支持单指拖拽旋转、双指缩放、点击照片看故事、摇一摇手机切换星云炸裂。
+            </p>
+            <button class="glass-btn primary-btn" id="onboarding-close" type="button">我知道了 ✨</button>
+        </div>
+    </div>
+
+    <!-- 右下角摄像头预览与手势状态 -->
+    <div id="webcam-wrapper">
+        <div class="webcam-frame">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="hand-canvas" width="220" height="165"></canvas>
+        </div>
+        <div id="debug-info">—</div>
+        <div id="status-info">准备中…</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
         source: '/mbti/',
         destination: '/mbti/index.html',
       },
+      {
+        source: '/tree',
+        destination: '/tree/index.html',
+      },
+      {
+        source: '/tree/',
+        destination: '/tree/index.html',
+      },
     ];
   },
 };

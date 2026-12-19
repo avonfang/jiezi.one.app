@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F5D37A"/>
+      <stop offset="100%" stop-color="#C9963B"/>
+    </linearGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F5D37A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(88, 100)">
+    <circle cx="0" cy="-42" r="28" fill="url(#starGlow)"/>
+    <polygon points="0,-58 5,-46 18,-46 8,-38 11,-25 0,-33 -11,-25 -8,-38 -18,-46 -5,-46" fill="url(#goldGrad)"/>
+    <polygon points="0,-24 -26,10 26,10" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="0,-4 -38,34 38,34" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+    <polygon points="0,18 -50,58 50,58" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="-12" cy="2" r="3" fill="#FFE6A0"/>
+    <circle cx="16" cy="24" r="3.5" fill="#F5D37A"/>
+    <circle cx="-22" cy="46" r="3.5" fill="#FFE6A0"/>
+    <circle cx="24" cy="48" r="3" fill="#F5D37A"/>
+  </g>
+  <text x="172" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" letter-spacing="6" fill="url(#goldGrad)">LUMIÈRE TREE</text>
+  <text x="175" y="138" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="5" fill="#F5D37A" opacity="0.82">3D GESTURE PARTICLE GIFT</text>
+</svg>
